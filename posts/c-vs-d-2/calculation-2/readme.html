@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> — Brian Swingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".math").forEach(function (el) {
+        try {
+          katex.render(el.textContent, el, {
+            throwOnError: false,
+            displayMode: el.classList.contains("display"),
+          });
+        } catch (e) { console.error(e); }
+      });
+    });
+  </script>
+  
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="javascript:history.back()" class="nav-name">← Back</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/journal.html">Journal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="post-body" style="padding-top: 56px;">
+    <div class="container">
+      <div class="post-content">
+        <h1 style="font-size:1.6rem; margin-bottom: 1.2em;"></h1>
+        <h1 id="k-rate-functions-from-complex-classical-trajectories">K
+        = ∞ rate functions from complex classical trajectories</h1>
+        <p>This folder supports the “Saddle points” and “Phase boundary”
+        sections of <code>../c-vs-d-2.md</code>. It computes the exact
+        large-<span class="math inline">K</span> exponential rates of
+        the two weights of the oscillator wormhole model,</p>
+        <p><span
+        class="math display">a_1=\lim_{K\to\infty}\frac1K\log\frac{A_1^{\rm
+        env}}{(4K)!},\qquad
+        a_2=\lim_{K\to\infty}\frac1K\log\frac{A_2}{(4K)!},</span></p>
+        <p>and the oscillation phase <span
+        class="math inline">\theta</span> of the disconnected amplitude,
+        as functions of <span class="math inline">\gamma</span> and
+        <span class="math inline">s</span>.</p>
+        <h2 id="setup">Setup</h2>
+        <p>With <span class="math inline">a=\sqrt K\beta</span> the
+        Hamiltonian is <span class="math inline">H=K\,h</span> with
+        <span
+        class="math inline">h=\omega\bar\beta\beta+\gamma(\beta+\bar\beta)^4</span>
+        up to <span class="math inline">O(1/K)</span> ordering terms, so
+        <span class="math inline">1/K</span> plays the role of <span
+        class="math inline">\hbar</span>. In the Euclidean
+        coherent-state path integral <span
+        class="math inline">\beta</span> and <span
+        class="math inline">\bar\beta</span> are independent and
+        obey</p>
+        <p><span
+        class="math display">\dot\beta=-\omega\beta-4\gamma(\beta+\bar\beta)^3,\qquad
+        \dot{\bar\beta}=\omega\bar\beta+4\gamma(\beta+\bar\beta)^3
+        .</span></p>
+        <p>A Fock boundary state <span
+        class="math inline">(a^\dagger)^{4K}|0\rangle</span> is written
+        as a contour integral over coherent states, whose saddle
+        condition is <span
+        class="math inline">\bar\beta\beta=4</span>.</p>
+        <ul>
+        <li><strong>Disconnected.</strong> <span
+        class="math inline">\bar\beta(0)\beta(0)=4</span>, <span
+        class="math inline">\bar\beta(s)=0</span>. The solution is
+        complex and comes with its complex conjugate. With <span
+        class="math inline">\zeta=\beta(0)</span> and <span
+        class="math inline">\varepsilon</span> the conserved value of
+        <span class="math inline">h</span>, <span
+        class="math inline">\Psi_1=-\int_0^s\bar\beta\dot\beta\,d\tau-s\varepsilon-4\log\zeta</span>,
+        <span
+        class="math inline">a_1=4\log4-4+2\,\mathrm{Re}\,\Psi_1</span>,
+        <span
+        class="math inline">\theta=\mathrm{Im}\,\Psi_1</span>.</li>
+        <li><strong>Connected.</strong> <span
+        class="math inline">\bar\beta(0)\beta(0)=4</span> and a real
+        phase-space point at the midpoint, <span
+        class="math inline">\bar\beta(s)=\beta(s)^*</span>. With <span
+        class="math inline">N_m=|\beta(s)|^2</span>, <span
+        class="math inline">\Psi_2=N_m-2\,\mathrm{Re}\int_0^s\bar\beta\dot\beta\,d\tau-2s\varepsilon-4\log|\beta(0)|^2</span>,
+        <span class="math inline">a_2=4\log4-4+\Psi_2</span>, and <span
+        class="math inline">\rho=N_m/4</span> is the fraction of quanta
+        present at the midpoint.</li>
+        </ul>
+        <h2 id="files">Files</h2>
+        <ul>
+        <li><code>saddles.py</code> — both boundary-value problems,
+        solved two ways: Newton shooting on the initial-value problem
+        (<code>solve_disc</code>, <code>solve_conn</code>) and
+        collocation (<code>continuation_bvp</code>, built on
+        <code>scipy.integrate.solve_bvp</code>). The two agree to <span
+        class="math inline">10^{-12}</span> for <span
+        class="math inline">10^{-3}\le\gamma\le0.3</span> at <span
+        class="math inline">s=1</span>. Shooting fails for <span
+        class="math inline">\gamma\gtrsim20</span> at <span
+        class="math inline">s=1</span> and for <span
+        class="math inline">\gamma\gtrsim0.05</span> at <span
+        class="math inline">s=2</span>; collocation works over the whole
+        range used. <code>pert_rates</code> gives the leading-order
+        perturbative rates of the first entry.</li>
+        <li><code>make_tables.py</code> — writes
+        <ul>
+        <li><code>outputs/rates_s1.csv</code>,
+        <code>rates_s0.5.csv</code>, <code>rates_s2.csv</code>: <span
+        class="math inline">a_1</span>, <span
+        class="math inline">\theta</span>, <span
+        class="math inline">a_2</span>, <span
+        class="math inline">f=a_2-a_1</span>, <span
+        class="math inline">\rho</span> and saddle data against <span
+        class="math inline">\gamma</span>, with the leading-order
+        perturbative rates alongside;</li>
+        <li><code>outputs/boundary_s1.csv</code>,
+        <code>boundary_s0.5.csv</code>, <code>boundary_s2.csv</code>:
+        the critical coupling <span
+        class="math inline">\gamma_*(\delta)</span> and <span
+        class="math inline">\rho</span> at the transition;</li>
+        <li><code>outputs/boundary_vs_s.csv</code>: <span
+        class="math inline">\gamma_*</span> at <span
+        class="math inline">\delta=1</span> against <span
+        class="math inline">s</span>.</li>
+        </ul></li>
+        <li><code>large_delta.py</code> — the dilute corner <span
+        class="math inline">\delta\gg1</span> (section “The dilute
+        limit” of the entry). Writes
+        <ul>
+        <li><code>outputs/first_order.csv</code>: check of the analytic
+        first-order connected saddle, <span
+        class="math inline">a_2=-8\omega s+\gamma A(s)</span> and <span
+        class="math inline">1-\rho=\gamma Q(s)</span>, against
+        collocation at small <span class="math inline">\gamma</span> for
+        <span class="math inline">s=0.25,0.5,1,2,3</span>, with the
+        <span class="math inline">O(\gamma)</span> coefficient of <span
+        class="math inline">a_1</span> from collocation and from the
+        closed form of the GPT-6 report (<code>a1_coeff</code>), and
+        <span class="math inline">c_\theta</span> in the report’s
+        form;</li>
+        <li><code>outputs/large_delta_s1.csv</code>,
+        <code>large_delta_s0.5.csv</code>,
+        <code>large_delta_s2.csv</code>: <span
+        class="math inline">\gamma_*</span> for <span
+        class="math inline">2\le\delta\le16</span> from the saddles,
+        from leading order and from the closed form <span
+        class="math inline">\gamma_0e^{-\delta/2}</span>, with <span
+        class="math inline">1-\rho_*</span>, <span
+        class="math inline">24\gamma_*</span> and <span
+        class="math inline">\theta+\pi</span> at the transition;</li>
+        <li><code>outputs/threshold_s1.csv</code>: the boundary at fixed
+        <span class="math inline">g</span> and <span
+        class="math inline">\Delta I</span>, that is <span
+        class="math inline">\gamma f(\gamma)=g\,\Delta I</span>, with
+        <span class="math inline">\delta_*</span> and <span
+        class="math inline">K_{\min}/\Delta I</span>.</li>
+        </ul></li>
+        <li><code>strong_coupling.py</code> — continues both solutions
+        to <span class="math inline">\gamma=3\times10^5</span> at <span
+        class="math inline">s=1</span> (paragraph “Strong coupling” of
+        the entry; added after the GPT-6 report, which went to <span
+        class="math inline">10^4</span>). Writes
+        <code>outputs/strong_coupling_s1.csv</code> with <span
+        class="math inline">f</span>, <span class="math inline">\gamma
+        f</span>, the slope <span class="math inline">d(\gamma
+        f)/d\gamma</span> from the report’s identity <span
+        class="math inline">4\log(|\zeta_d|^2/|\zeta_c|^2)</span>, and
+        <span class="math inline">\rho</span>. Prints the consistency of
+        that identity with a finite difference of <span
+        class="math inline">\gamma f</span>, the change under a looser
+        collocation tolerance, and fits of the tail.</li>
+        <li><code>make_figures.py</code> — writes
+        <code>figures/phase_boundary.svg</code> and
+        <code>figures/rate_advantage.svg</code>.</li>
+        </ul>
+        <h2 id="checks">Checks</h2>
+        <ul>
+        <li>As <span class="math inline">\gamma\to0</span> the rates
+        reduce to the leading-order formulas of the first entry, and
+        <span class="math inline">\theta\to-\pi</span>, which is the
+        sign <span class="math inline">(-1)^K</span> of the leading
+        amplitude.</li>
+        <li>The first correction to the phase is derived analytically in
+        the entry, <span
+        class="math inline">\theta=-\pi-c_\theta\sqrt\gamma</span> with
+        <span class="math inline">c_\theta=5.2092</span> at <span
+        class="math inline">\omega=s=1</span>; the tables give <span
+        class="math inline">5.205</span> at <span
+        class="math inline">\gamma=10^{-4}</span>. The formula also
+        matches at <span class="math inline">s=1/2</span> (<span
+        class="math inline">4.601</span> against <span
+        class="math inline">4.598</span>) and <span
+        class="math inline">s=2</span> (<span
+        class="math inline">5.331</span> against <span
+        class="math inline">5.331</span>).</li>
+        <li><span class="math inline">f=a_2-a_1&gt;0</span> everywhere,
+        as the Cauchy–Schwarz inequality requires, and <span
+        class="math inline">f</span> decreases monotonically in <span
+        class="math inline">\gamma</span>.</li>
+        <li>The first-order connected formulas (<code>A_coeff</code>,
+        <code>Q_coeff</code> in <code>large_delta.py</code>) match
+        collocation to four digits or better at all five values of <span
+        class="math inline">s</span>. The <span
+        class="math inline">O(\gamma)</span> coefficient of <span
+        class="math inline">a_1</span> has the closed form <span
+        class="math inline">(48/I)(3\langle T\rangle^2-4\langle
+        T^2\rangle)</span> derived in the GPT-6 report: <span
+        class="math inline">-10.088,\,-16.700,\,-22.479,\,-23.964,\,-23.999</span>
+        at <span class="math inline">s=0.25,0.5,1,2,3</span>.
+        Collocation gives <span
+        class="math inline">-10.088,\,-16.699,\,-22.479,\,-23.965,\,-24.080</span>.
+        The last value is off because the coefficient is a difference of
+        nearly equal actions divided by <span
+        class="math inline">\gamma=7.6\times10^{-11}</span>; the closed
+        form is the one to use.</li>
+        <li><span class="math inline">\gamma f(\gamma)</span> is
+        monotone increasing over <span
+        class="math inline">10^{-7}&lt;\gamma&lt;300</span> at <span
+        class="math inline">s=1</span> and reaches <span
+        class="math inline">0.120</span> at the upper end
+        (<code>large_delta.py</code>).</li>
+        <li><code>strong_coupling.py</code>: <span
+        class="math inline">\gamma f</span> keeps increasing up to <span
+        class="math inline">3\times10^5</span>, through <span
+        class="math inline">0.1249</span>, <span
+        class="math inline">0.1309</span>, <span
+        class="math inline">0.1346</span>, <span
+        class="math inline">0.1357</span> at <span
+        class="math inline">\gamma=10^3,10^4,10^5,3\times10^5</span>
+        (the report has <span class="math inline">0.12489</span> and
+        <span class="math inline">0.13094</span> at <span
+        class="math inline">10^3</span> and <span
+        class="math inline">10^4</span>). The report’s slope identity
+        agrees with a finite difference of <span
+        class="math inline">\gamma f</span> to <span
+        class="math inline">3\times10^{-4}</span> along the path, and
+        loosening the collocation tolerance from <span
+        class="math inline">10^{-9}</span> to <span
+        class="math inline">10^{-8}</span> changes <span
+        class="math inline">\gamma f</span> by less than <span
+        class="math inline">10^{-6}</span>. The logarithmic slope falls
+        as <span class="math inline">\gamma^{-p}</span> with <span
+        class="math inline">p</span> drifting from <span
+        class="math inline">0.17</span> to <span
+        class="math inline">0.24</span>, and fits of the tail to <span
+        class="math inline">F_\infty-c\gamma^{-p}</span> give <span
+        class="math inline">F_\infty=0.1396</span> to <span
+        class="math inline">0.1402</span> depending on the window. So
+        <span class="math inline">\gamma f</span> appears to converge to
+        about <span class="math inline">0.14</span>. This is an
+        extrapolation on one branch. Tolerances tighter than <span
+        class="math inline">10^{-9}</span> fail in
+        <code>solve_bvp</code> at large <span
+        class="math inline">\gamma</span>, so the error estimate rests
+        on the two checks above.</li>
+        <li>Comparison with exact arithmetic at finite <span
+        class="math inline">K</span> is in
+        <code>../calculation-1</code>.</li>
+        </ul>
+        <h2 id="to-rerun">To rerun</h2>
+        <div class="sourceCode" id="cb1"><pre
+        class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> make_tables.py     <span class="co"># a few minutes</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> make_figures.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> large_delta.py     <span class="co"># 15 s; needs outputs/rates_s1.csv</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> strong_coupling.py <span class="co"># 1 min</span></span></code></pre></div>
+        <h2 id="status">Status</h2>
+        <p>Complete for <span class="math inline">\omega=1</span>. Only
+        the saddle continuously connected to the perturbative one at
+        small <span class="math inline">\gamma</span> is followed; the
+        agreement with the exact numerics over <span
+        class="math inline">0.003\le\gamma\le0.3</span> at <span
+        class="math inline">s=1</span> shows it is the dominant one
+        there. Outside that range, and at other <span
+        class="math inline">s</span> beyond the two spot checks in
+        <code>../calculation-1</code>, dominance is assumed, not tested.
+        This includes all of <code>strong_coupling.py</code>. The other
+        complex solutions have not been enumerated and the contour
+        deformation has not been shown. At small <span
+        class="math inline">\gamma</span> the closed forms of
+        <code>large_delta.py</code> are tested against exact arithmetic
+        for <span class="math inline">1\le K\le30</span> in
+        <code>../calculation-1/large_delta_check.py</code>.</p>
+      </div>
+      <div class="post-footer">
+        <a href="javascript:history.back()" class="btn btn-outline">← Back</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-name">Brian Swingle</p>
+      <div class="footer-links">
+        <a href="/index.html">Home</a>
+        <a href="/journal.html">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  </script>
+
+</body>
+</html>

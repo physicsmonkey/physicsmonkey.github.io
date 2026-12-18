@@ -1,6 +1,20 @@
 {
-  "updated": "2026-08-07T14:30:32.458284Z",
+  "updated": "2026-12-18T19:46:29.249413Z",
   "posts": [
+    {
+      "title": "A Toy Model of Wormholes, Revisited",
+      "date": "2026-12-18",
+      "slug": "c-vs-d-2",
+      "url": "posts/c-vs-d-2.html",
+      "tags": [
+        "holography",
+        "wormholes",
+        "gravitational path integral",
+        "toy model",
+        "complex saddles"
+      ],
+      "description": "The oscillator model of connected versus disconnected saddles, solved at large particle number: the limit is classical rather than perturbative, the critical coupling drops by nearly half, and the disconnected amplitude is a pair of interfering complex saddles."
+    },
     {
       "title": "Multireplica GΣ Variables from Finite N Numerics",
       "date": "2026-08-06",

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> — Brian Swingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".math").forEach(function (el) {
+        try {
+          katex.render(el.textContent, el, {
+            throwOnError: false,
+            displayMode: el.classList.contains("display"),
+          });
+        } catch (e) { console.error(e); }
+      });
+    });
+  </script>
+  
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="javascript:history.back()" class="nav-name">← Back</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/journal.html">Journal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="post-body" style="padding-top: 56px;">
+    <div class="container">
+      <div class="post-content">
+        <h1 style="font-size:1.6rem; margin-bottom: 1.2em;"></h1>
+        <h1
+        id="finite-k-weights-by-integer-fixed-point-arithmetic">Finite-K
+        weights by integer fixed-point arithmetic</h1>
+        <p>This folder supports the “Exact numerics” section of
+        <code>../c-vs-d-2.md</code>. It computes the two weights of the
+        oscillator wormhole model,</p>
+        <p><span class="math display">b(s)=\langle
+        0|e^{-sH}|4K\rangle,\qquad a_2(s)=\langle 4K|e^{-2sH}|4K\rangle,
+        \qquad H=\omega a^\dagger
+        a+\frac{\gamma}{K}(a+a^\dagger)^4,</span></p>
+        <p>so that <span class="math inline">A_1=(4K)!\,b^2</span> and
+        <span class="math inline">A_2=(4K)!\,a_2</span>, for <span
+        class="math inline">K</span> up to 200, and compares them with
+        the <span class="math inline">K=\infty</span> rate functions of
+        <code>../calculation-2</code>. The recurrence is integer fixed
+        point in a truncated Fock space. Floating point enters only in
+        the spectral bound that sets the rescaling, in the choice of
+        Chebyshev order, and in the final logarithms. The entry calls
+        the results “exact” in the sense of the convergence checks
+        below.</p>
+        <h2 id="method">Method</h2>
+        <p><code>exact_engine.py</code> expands <span
+        class="math inline">e^{-sH}</span> in Chebyshev polynomials of
+        the rescaled Hamiltonian <span
+        class="math inline">x=(H-c)/d</span> (spectrum inside <span
+        class="math inline">[-1,1]</span> by a Gershgorin bound),</p>
+        <p><span
+        class="math display">e^{-sH}=e^{-sc}\Big[I_0(sd)+2\sum_{k\ge1}(-1)^kI_k(sd)\,T_k(x)\Big].</span></p>
+        <p>The vectors <span class="math inline">T_k(x)|4K\rangle</span>
+        are bounded by one, so they are stored as fixed-point integers
+        with <span class="math inline">P=16K\max(1,\omega s)+260</span>
+        fractional bits (Python big integers in NumPy object arrays).
+        There is no Taylor-series blow-up, and the only precision needed
+        is the number of bits by which <span
+        class="math inline">b</span> is small. The Bessel weights come
+        from Miller’s backward recurrence, also in integers. The moments
+        <span class="math inline">\langle 0|T_k|4K\rangle</span> and
+        <span class="math inline">\langle 4K|T_k|4K\rangle</span> give
+        <span class="math inline">b</span> and <span
+        class="math inline">a_2</span>; the second set uses the doubling
+        identities <span class="math inline">T_{2k}=2T_k^2-1</span>,
+        <span class="math inline">T_{2k+1}=2T_{k+1}T_k-T_1</span>. Only
+        the even Fock sector is kept, cut off at <span
+        class="math inline">n_{\max}=4K+80</span>.</p>
+        <p>Checks made:</p>
+        <ul>
+        <li>Agreement with the 40-digit eigensolver data of the first
+        entry
+        (<code>conn-vs-disconn/calculation-2/outputs/diagnostic_K15.csv</code>)
+        to all nine printed decimals of <span class="math inline">\log
+        A_1</span> and <span class="math inline">\log A_2</span> at six
+        values of <span class="math inline">\gamma</span>.</li>
+        <li>At <span class="math inline">K=40</span> and <span
+        class="math inline">K=100</span>, <span
+        class="math inline">\gamma\in\{0.01,0.04,0.15\}</span>: raising
+        <span class="math inline">P</span> by 400 bits or <span
+        class="math inline">n_{\max}</span> by <span
+        class="math inline">2K+40</span> changes the logarithms by less
+        than <span class="math inline">10^{-12}</span>; lowering <span
+        class="math inline">n_{\max}</span> to <span
+        class="math inline">4K+24</span> changes them by at most <span
+        class="math inline">2\times10^{-9}</span>.</li>
+        <li>The GPT-6 report of 2026-12-18 compared the engine with an
+        independent 60-digit diagonalization at four points with <span
+        class="math inline">K\le10</span> (agreement to <span
+        class="math inline">5\times10^{-14}</span> in the logarithms)
+        and repeated the convergence test at seven points with <span
+        class="math inline">K\le60</span> (<span
+        class="math inline">3\times10^{-13}</span>). The cutoff has not
+        been separately tested at <span class="math inline">K=140</span>
+        and <span class="math inline">200</span>.</li>
+        </ul>
+        <h2 id="files">Files</h2>
+        <ul>
+        <li><code>exact_engine.py</code> — the engine.
+        <code>compute(K, gamma, s_list)</code> returns the sign of <span
+        class="math inline">b</span>, <span
+        class="math inline">\log|b|</span> and <span
+        class="math inline">\log a_2</span>;
+        <code>midpoint_occupation(K, gamma, s)</code> returns the Fock
+        distribution of <span
+        class="math inline">e^{-sH}|4K\rangle</span>.</li>
+        <li><code>scan.py</code> — scans <span
+        class="math inline">\gamma</span> on a logarithmic grid in
+        parallel and writes
+        <code>outputs/scan_&lt;tag&gt;_K&lt;K&gt;.csv</code>
+        (<code>gamma, sign_b, log_abs_b, log_a2</code>).</li>
+        <li><code>analyze.py</code> — compares the scans at <span
+        class="math inline">s=1</span> with the saddle rates: flattened
+        amplitude, zeros, envelope, finite-<span
+        class="math inline">K</span> crossover, prefactors. Writes
+        <code>outputs/crossover_vs_K.csv</code>,
+        <code>outputs/zeros_K&lt;K&gt;.csv</code>,
+        <code>outputs/prefactors.csv</code>.</li>
+        <li><code>check_other_s.py</code> — the same prefactor test at
+        <span class="math inline">s=1/2</span> and <span
+        class="math inline">s=2</span>.</li>
+        <li><code>large_delta_check.py</code> — the dilute corner
+        (section “The dilute limit” of the entry). For <span
+        class="math inline">\delta=6,8,12,16,20</span> and <span
+        class="math inline">K=1,\dots,30</span> at <span
+        class="math inline">s=1</span> it solves <span
+        class="math inline">A_1=A_2e^{-K\delta}</span> exactly, with no
+        envelope, and compares with <span
+        class="math inline">\gamma_*=(K/I)\,[(K!)^2/(4K)!]^{1/2K}e^{-4\omega
+        s-\delta/2}</span> and with its <span
+        class="math inline">K=\infty</span> limit. It also records
+        whether <span class="math inline">b</span> still has the
+        leading-order sign <span class="math inline">(-1)^K</span> at
+        the crossover, which fails once <span
+        class="math inline">K^2\gamma_*\gtrsim0.09</span>. Writes
+        <code>outputs/large_delta_check.csv</code>.</li>
+        <li><code>fixed_g_scan.py</code> — which integers <span
+        class="math inline">K</span> win at fixed coupling <span
+        class="math inline">g</span> and fixed action cost <span
+        class="math inline">\Delta I</span> (paragraph “Integer <span
+        class="math inline">K</span>” of the entry; added after the
+        GPT-6 report, which gave the example <span
+        class="math inline">g=0.01</span>, <span
+        class="math inline">\Delta I=3</span>). Evaluates <span
+        class="math inline">\log(A_2/A_1)-\Delta I</span> at <span
+        class="math inline">\gamma=gK</span> for <span
+        class="math inline">(g,\Delta I)=(1/100,3)</span>, <span
+        class="math inline">(1/1000,30)</span>, <span
+        class="math inline">(1/3000,90)</span> and prints the smooth
+        <span class="math inline">K_{\min}</span> and the slope <span
+        class="math inline">D=d(\gamma f)/d\gamma</span> from the saddle
+        table. Writes <code>outputs/fixed_g_scan.csv</code>. Result: the
+        winner is not monotone in <span class="math inline">K</span>.
+        The connected weight wins for every <span
+        class="math inline">K</span> above <span
+        class="math inline">6</span>, <span
+        class="math inline">25</span>, <span
+        class="math inline">71</span> (smooth <span
+        class="math inline">K_{\min}=2.3</span>, <span
+        class="math inline">23.3</span>, <span
+        class="math inline">70.0</span>) and also at <span
+        class="math inline">K=\{2,4,5\}</span>, <span
+        class="math inline">\{24\}</span>, <span
+        class="math inline">\{56,66,69\}</span>, within the scanned
+        ranges <span class="math inline">1</span>–<span
+        class="math inline">30</span>, <span
+        class="math inline">8</span>–<span
+        class="math inline">45</span>, <span
+        class="math inline">30</span>–<span
+        class="math inline">95</span>. A fourth case, <span
+        class="math inline">g=0.03</span>, <span
+        class="math inline">\Delta I=6</span> (the example of the second
+        GPT-6 report), has <span class="math inline">g\,\Delta
+        I=0.18</span>, above the apparent limit <span
+        class="math inline">0.14</span> of <span
+        class="math inline">\gamma f</span>, so the smooth rate has no
+        crossing; the connected weight still wins at <span
+        class="math inline">K=9,14,38,59</span> for <span
+        class="math inline">1\le K\le60</span>.</li>
+        <li><code>midpoint_check.py</code> — <span
+        class="math inline">\langle n\rangle/4K</span> of <span
+        class="math inline">e^{-sH}|4K\rangle</span> at <span
+        class="math inline">K=10,20,40,60</span> and <span
+        class="math inline">\gamma=0.005,0.035</span>, extrapolated in
+        <span class="math inline">1/K</span> and compared with the
+        saddle <span class="math inline">\rho</span>. Writes
+        <code>outputs/midpoint_occupation.csv</code>.</li>
+        <li><code>make_figures.py</code> — writes
+        <code>figures/rates_exact_vs_saddle.svg</code>,
+        <code>figures/flattened_amplitude.svg</code>,
+        <code>figures/crossover_vs_K.svg</code>.</li>
+        </ul>
+        <h2 id="scans-in-outputs">Scans in <code>outputs/</code></h2>
+        <table>
+        <colgroup>
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        </colgroup>
+        <thead>
+        <tr>
+        <th>tag</th>
+        <th><span class="math inline">s</span></th>
+        <th><span class="math inline">K</span></th>
+        <th><span class="math inline">\gamma</span> range</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>s1</code></td>
+        <td>1</td>
+        <td>10, 12, 14, 15, 16, 18, 20, 25, 30, 40, 50, 60, 80, 100</td>
+        <td>0.003 – 0.3</td>
+        </tr>
+        <tr>
+        <td><code>s1</code></td>
+        <td>1</td>
+        <td>140</td>
+        <td>0.012 – 0.1</td>
+        </tr>
+        <tr>
+        <td><code>s1</code></td>
+        <td>1</td>
+        <td>200</td>
+        <td>0.022 – 0.055</td>
+        </tr>
+        <tr>
+        <td><code>s0.5</code></td>
+        <td>1/2</td>
+        <td>30, 60</td>
+        <td>0.01 – 1.5</td>
+        </tr>
+        <tr>
+        <td><code>s2</code></td>
+        <td>2</td>
+        <td>30, 60</td>
+        <td>0.0001 – 0.05</td>
+        </tr>
+        </tbody>
+        </table>
+        <h2 id="how-the-envelope-is-defined">How the envelope is
+        defined</h2>
+        <p>The saddle analysis gives <span class="math inline">b\simeq
+        R\,e^{Ka_1(\gamma)/2}\cos(K\theta(\gamma)+\alpha)</span> with
+        <span class="math inline">R</span> and <span
+        class="math inline">\alpha</span> slowly varying.
+        <code>analyze.py</code> divides the exact <span
+        class="math inline">b</span> by <span
+        class="math inline">e^{Ka_1/2}</span> to get the flattened
+        amplitude <span class="math inline">r</span> and sets <span
+        class="math inline">R^2=r^2+(dr/d\phi)^2</span> with <span
+        class="math inline">\phi=K\theta(\gamma)</span>. This is smooth
+        in <span class="math inline">\gamma</span> and correct up to
+        relative <span class="math inline">O(1/K)</span>. The
+        finite-<span class="math inline">K</span> crossover solves <span
+        class="math inline">\log a_2-K\delta=Ka_1+\log R^2</span>. For
+        comparison the script also reproduces the envelope of the first
+        entry (straight lines through the local maxima of <span
+        class="math inline">\log A_1</span>), and a cycle-averaged
+        variant (<span class="math inline">R^2\to R^2/2</span>).</p>
+        <h2 id="to-rerun">To rerun</h2>
+        <div class="sourceCode" id="cb1"><pre
+        class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scan.py 10 12 14 15 16 18 20 25 30 40 50 60 80 100      <span class="co"># about 12 min on 30 cores</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scan.py 140 <span class="at">--lo</span> 0.012 <span class="at">--hi</span> 0.1 <span class="at">--pts</span> 420               <span class="co"># about 7 min</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scan.py 200 <span class="at">--lo</span> 0.022 <span class="at">--hi</span> 0.055 <span class="at">--pts</span> 200             <span class="co"># about 15 min</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scan.py 30 60 <span class="at">--s</span> 1/2 <span class="at">--tag</span> s0.5 <span class="at">--lo</span> 0.01 <span class="at">--hi</span> 1.5 <span class="at">--pts</span> 300</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scan.py 30 60 <span class="at">--s</span> 2 <span class="at">--tag</span> s2 <span class="at">--lo</span> 0.0001 <span class="at">--hi</span> 0.05 <span class="at">--pts</span> 300</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> analyze.py <span class="kw">&amp;&amp;</span> <span class="ex">python</span> check_other_s.py <span class="kw">&amp;&amp;</span> <span class="ex">python</span> make_figures.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> large_delta_check.py                                    <span class="co"># 10 s</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> fixed_g_scan.py                                         <span class="co"># 15 s on 30 cores</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> midpoint_check.py                                       <span class="co"># a few seconds</span></span></code></pre></div>
+        <p><code>analyze.py</code>, <code>fixed_g_scan.py</code> and
+        <code>midpoint_check.py</code> need
+        <code>../calculation-2/outputs/rates_s1.csv</code>.</p>
+        <h2 id="status">Status</h2>
+        <p>Complete for <span
+        class="math inline">\omega=s=\delta=1</span>. The scans at <span
+        class="math inline">s=1/2</span> and <span
+        class="math inline">s=2</span> test the saddle rates only at
+        <span class="math inline">K=30</span> and <span
+        class="math inline">60</span>. The large-<span
+        class="math inline">\delta</span> check and the fixed-<span
+        class="math inline">g</span> scan are at <span
+        class="math inline">s=1</span> only.</p>
+      </div>
+      <div class="post-footer">
+        <a href="javascript:history.back()" class="btn btn-outline">← Back</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-name">Brian Swingle</p>
+      <div class="footer-links">
+        <a href="/index.html">Home</a>
+        <a href="/journal.html">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  </script>
+
+</body>
+</html>

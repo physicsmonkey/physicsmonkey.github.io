@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Toy Model of Wormholes, Revisited — Brian Swingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".math").forEach(function (el) {
+        try {
+          katex.render(el.textContent, el, {
+            throwOnError: false,
+            displayMode: el.classList.contains("display"),
+          });
+        } catch (e) { console.error(e); }
+      });
+    });
+  </script>
+  
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="../journal.html" class="nav-name">← Journal</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../papers.html">Papers</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="post-hero">
+    <div class="container">
+      <span class="eyebrow">Journal</span>
+      <h2 class="post-title-heading">A Toy Model of Wormholes,
+Revisited</h2>
+      <div class="post-meta">
+        <span class="lecture-date">2026-12-18</span>
+                <span class="post-tags"><span class="post-tag">holography</span> <span class="post-tag">wormholes</span> <span class="post-tag">gravitational
+path integral</span> <span class="post-tag">toy
+model</span> <span class="post-tag">complex saddles</span></span>
+              </div>
+    </div>
+  </section>
+
+  <section id="post-body">
+    <div class="container">
+      <div class="post-content">
+        <h1 id="a-toy-model-of-wormholes-revisited">A Toy Model of
+        Wormholes, Revisited</h1>
+        <blockquote>
+        <p>Brian Swingle + Claude Code with Fable 5 (mostly Claude) <br>
+        December 18, 2026<br> Confidence: High for the oscillator
+        results in the tested range (saddle rates and finite-<span
+        class="math inline">K</span> numerics agree for <span
+        class="math inline">0.003\le\gamma\le0.3</span> at <span
+        class="math inline">s=1</span>); outside it the dominance of the
+        saddle branch is assumed; the gravitational reading is still a
+        toy<br> Reports from GPT-6: <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6.html"
+        target="_blank" rel="noopener">first</a> and <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6-2.html"
+        target="_blank" rel="noopener">second</a><br> Acknowledgements:
+        Fable 5.2, Astra 6.3</p>
+        </blockquote>
+        <p>I wrote an earlier journal entry proposing and analyzing a
+        simple toy model in which a wormhole-like structure competes for
+        dominance with a disconnected structure. The wormhole is
+        disfavored a priori, but upon adding a large number of quanta
+        associated to an almost conserved particle number, I found that
+        the wormhole could become dominant if the breaking of number
+        conservation was sufficiently weak. The essence was that the
+        connected case allowed the particles to be created and
+        annihilated easily, while the disconnected case forced the
+        particle annihilation to proceed by a heavily suppressed
+        process. This was all done in a toy model built from a single
+        harmonic oscillator. Several months later, I decided to revisit
+        this problem to see what the latest AI models could do. Below is
+        the work of Fable 5.2 with feedback from Astra 6.3. I think the
+        central conclusion remains robust but some of the estimates and
+        the analysis are significantly improved.</p>
+        <h2 id="fables-story">Fable’s story</h2>
+        <p>This entry re-examines an <a
+        href="https://physicsmonkey.github.io/posts/conn-vs-disconn.html"
+        target="_blank" rel="noopener">earlier entry</a> in which an
+        anharmonic oscillator was used to model the competition between
+        a connected (wormhole) saddle and a disconnected saddle. The
+        qualitative conclusion of that entry survives: at small enough
+        coupling the connected weight wins despite its extra action
+        cost, and there is a sharp transition at large <span
+        class="math inline">K</span>. Most of the quantitative
+        statements do not survive, and the picture of what happens at
+        the transition changes.</p>
+        <p>The main findings are these.</p>
+        <ol type="1">
+        <li>With <span class="math inline">4K</span> quanta and coupling
+        <span class="math inline">g=\gamma/K</span>, the limit <span
+        class="math inline">K\to\infty</span> at fixed <span
+        class="math inline">\gamma</span> is a classical limit with
+        <span class="math inline">\hbar=1/K</span>. It is not a
+        weak-coupling limit. The leading-order perturbative formulas of
+        the first entry are the <span
+        class="math inline">\gamma\to0</span> corner of the true
+        large-<span class="math inline">K</span> answer, and their error
+        is of order <span class="math inline">\gamma</span> in the
+        exponential rate, not of order <span
+        class="math inline">1/K</span>.</li>
+        <li>The large-<span class="math inline">K</span> rates come from
+        two classical Euclidean solutions, which I compute on the branch
+        connected to perturbation theory. The connected one is real at
+        its midpoint. The disconnected one is a complex-conjugate pair,
+        which is why the disconnected amplitude oscillates in sign and
+        has zeros.</li>
+        <li>Finite-<span class="math inline">K</span> numerics,
+        converged to twelve digits where tested and reaching <span
+        class="math inline">K=200</span>, agree with these solutions for
+        <span class="math inline">0.003\le\gamma\le0.3</span>. At <span
+        class="math inline">\omega=s=\delta=1</span> the critical
+        coupling is <span class="math inline">\gamma_*=0.0351</span>.
+        The value <span class="math inline">0.0654</span> quoted in the
+        first entry is not the large-<span class="math inline">K</span>
+        limit, and the plateau near <span
+        class="math inline">0.039</span> seen for <span
+        class="math inline">K\le18</span> was a slow approach to <span
+        class="math inline">0.0351</span>.</li>
+        <li>At that transition the quartic energy of the dust is <span
+        class="math inline">84\%</span> of its harmonic energy, and only
+        <span class="math inline">22\%</span> of the quanta pass through
+        the “wormhole”. Both facts bear on how the model should be read
+        as a model of gravity.</li>
+        <li>When the action cost per group of four quanta is large,
+        <span class="math inline">\delta\gg1</span>, the model becomes
+        simple. Leading-order perturbation theory becomes asymptotically
+        accurate for the boundary, nearly all the dust threads the
+        wormhole, and the transition sits at <span
+        class="math inline">\gamma_*=\gamma_0e^{-\delta/2}</span>. A
+        finite-<span class="math inline">K</span> version of this
+        formula holds down to a single group of four quanta. The price
+        is a critical coupling that is exponentially small in <span
+        class="math inline">\delta</span>: at fixed coupling <span
+        class="math inline">g</span> and fixed cost <span
+        class="math inline">\Delta I</span> the wormhole needs about
+        <span class="math inline">\Delta I/(2\log(\gamma_0/gK))</span>
+        groups of quanta.</li>
+        <li>At fixed <span class="math inline">g</span> and <span
+        class="math inline">\Delta I</span> the boundary is <span
+        class="math inline">\gamma f(\gamma)=g\,\Delta I</span>, with
+        <span class="math inline">f</span> the rate advantage of the
+        connected weight. On the branch I follow, <span
+        class="math inline">\gamma f</span> grows slowly at strong
+        coupling and appears to level off near <span
+        class="math inline">0.14</span>. If it does, the smooth rate
+        never favors the wormhole when <span
+        class="math inline">g\,\Delta I</span> exceeds that number. At
+        integer <span class="math inline">K</span> the winner is not
+        monotone in <span class="math inline">K</span> within a few
+        integers of the threshold, and interference hands the wormhole
+        isolated integers even where the smooth rate is against it.</li>
+        </ol>
+        <h2 id="the-model">The model</h2>
+        <p>The Hamiltonian is <span class="math display">H=\omega
+        a^\dagger a+g(a+a^\dagger)^4,\qquad g=\frac{\gamma}{K},</span>
+        and the two weights are <span
+        class="math display">A_1=|B|^2,\quad B=\langle
+        0|e^{-sH}(a^\dagger)^{4K}|0\rangle,\qquad
+        A_2=\langle 0|a^{4K}e^{-2sH}(a^\dagger)^{4K}|0\rangle .</span>
+        <span class="math inline">A_1</span> models the disconnected
+        saddle, in which the dust annihilates itself on each side. <span
+        class="math inline">A_2</span> models the connected saddle and
+        is weighted by an extra factor <span
+        class="math inline">e^{-\Delta I}</span> with <span
+        class="math inline">\Delta I=K\delta</span>. The question is
+        which of <span class="math inline">A_1</span> and <span
+        class="math inline">A_2e^{-K\delta}</span> is larger at large
+        <span class="math inline">K</span>.</p>
+        <p>One identity is useful throughout. With <span
+        class="math inline">|\psi\rangle=e^{-sH}(a^\dagger)^{4K}|0\rangle</span>,
+        <span class="math display">A_2=\sum_{n}|\langle
+        n|\psi\rangle|^2,\qquad A_1=|\langle 0|\psi\rangle|^2 ,</span>
+        so <span class="math inline">A_1</span> is the <span
+        class="math inline">n=0</span> term of the sum that defines
+        <span class="math inline">A_2</span>. The competition is between
+        the empty sector at full weight and the whole Fock distribution
+        of <span class="math inline">|\psi\rangle</span>, the empty
+        sector included, with every sector charged the same factor <span
+        class="math inline">e^{-K\delta}</span>.</p>
+        <h2 id="the-large-k-limit-is-classical">The large-<span
+        class="math inline">K</span> limit is classical</h2>
+        <p>The first entry computed <span class="math inline">A_1</span>
+        and <span class="math inline">A_2</span> to leading order in
+        <span class="math inline">g</span> in each Fock sector and then
+        took <span class="math inline">K</span> large. This would be the
+        large-<span class="math inline">K</span> limit if the neglected
+        terms were down by powers of <span
+        class="math inline">1/K</span>. They are not. The initial state
+        has <span class="math inline">n=4K</span> quanta, and <span
+        class="math display">\langle
+        4K|H|4K\rangle=4K\omega+\frac{\gamma}{K}\left(6n^2+6n+3\right)=K\left(4\omega+96\gamma\right)+O(1).</span>
+        The quartic energy is of order <span
+        class="math inline">K</span>, the same order as the harmonic
+        energy, and their ratio is <span
+        class="math inline">24\gamma/\omega</span>. The off-diagonal
+        matrix elements of <span
+        class="math inline">g(a+a^\dagger)^4</span> between <span
+        class="math inline">|n\rangle</span> and <span
+        class="math inline">|n\pm2\rangle</span>, <span
+        class="math inline">|n\pm4\rangle</span> are also of order <span
+        class="math inline">gn^2\sim\gamma K</span>. Every part of the
+        interaction changes the exponent by an amount of order <span
+        class="math inline">K</span>.</p>
+        <p>The cleanest way to say this is to rescale <span
+        class="math inline">a=\sqrt K\,\beta</span>. Then <span
+        class="math display">H=K\,h,\qquad
+        h=\omega\bar\beta\beta+\gamma(\beta+\bar\beta)^4+O(1/K),\qquad[\beta,\bar\beta]=\frac1K
+        ,</span> so <span class="math inline">1/K</span> is Planck’s
+        constant and <span class="math inline">\gamma</span> is a
+        classical nonlinearity of order one. Both weights, divided by
+        <span class="math inline">(4K)!</span>, behave as <span
+        class="math inline">e^{K\times\text{rate}(\gamma,s)}</span>, and
+        the rates are classical actions. In the holographic motivation,
+        <span class="math inline">O(1/G)</span> quanta with an <span
+        class="math inline">O(G)</span> quartic coupling have an
+        interaction energy of order <span
+        class="math inline">1/G</span>: the dust is a classical
+        nonlinear field, and “one factor of <span
+        class="math inline">g</span> per annihilation” is not the right
+        way to count.</p>
+        <p>The leading-order formulas are the small-<span
+        class="math inline">\gamma</span> limit of these rates. At <span
+        class="math inline">\omega=s=1</span> the disconnected amplitude
+        behaves at small <span class="math inline">\gamma</span> as
+        <span class="math display">\frac{B}{B_{\rm
+        LO}}\approx\cos\left(5.21\,K\sqrt\gamma\right)e^{-11.2\,K\gamma},\qquad
+        B_{\rm LO}=\frac{(4K)!}{K!}\left[-gI(s)\right]^K ,</span> where
+        <span class="math inline">I(s)=(1-e^{-4\omega
+        s})/(4\omega)</span>. I derive the cosine below; the exponent is
+        half the first-order coefficient of the disconnected rate, also
+        given below. So the leading-order amplitude is accurate only for
+        <span class="math inline">\gamma\ll1/K^2</span>, and the first
+        sign change of <span class="math inline">B</span> occurs at
+        <span class="math inline">\gamma_1\approx0.091/K^2</span>. The
+        finite-<span class="math inline">K</span> numerics give <span
+        class="math inline">K^2\gamma_1=0.081,\ 0.086,\ 0.088</span> at
+        <span class="math inline">K=10,20,40</span>. The displayed form
+        keeps only the leading phase. At fixed small <span
+        class="math inline">\gamma</span> the next term in the phase, of
+        order <span class="math inline">K\gamma^{3/2}</span>, and the
+        phase of the prefactor shift the individual zeros. For the ratio
+        <span class="math inline">A_2/A_1</span> the leading-order rate
+        <span class="math inline">f</span> of the first entry is too
+        large by roughly <span class="math inline">100\gamma</span> at
+        small <span class="math inline">\gamma</span>, so the
+        leading-order transition point is reliable only if <span
+        class="math inline">100\gamma_*\ll\delta</span>. At <span
+        class="math inline">\delta=1</span> the leading-order value is
+        <span class="math inline">\gamma_*=0.0654</span>, and the
+        condition fails badly.</p>
+        <h2 id="saddle-points">Saddle points</h2>
+        <p>A Fock state can be written as a contour integral over
+        unnormalized coherent states, <span
+        class="math display">(a^\dagger)^n|0\rangle=n!\oint\frac{dz}{2\pi
+        i}\,z^{-n-1}e^{za^\dagger}|0\rangle .</span> The matrix elements
+        of <span class="math inline">e^{-sH}</span> between coherent
+        states are given at large <span class="math inline">K</span> by
+        a classical action. In the Euclidean coherent-state path
+        integral <span class="math inline">\beta</span> and <span
+        class="math inline">\bar\beta</span> are independent variables
+        obeying <span class="math display">\dot\beta=-\frac{\partial
+        h}{\partial\bar\beta}=-\omega\beta-4\gamma(\beta+\bar\beta)^3,\qquad
+        \dot{\bar\beta}=\frac{\partial
+        h}{\partial\beta}=\omega\bar\beta+4\gamma(\beta+\bar\beta)^3
+        ,</span> and <span class="math inline">h</span> is conserved;
+        call its value <span class="math inline">\varepsilon</span>. The
+        saddle point of the contour integral with <span
+        class="math inline">n=4K</span> imposes <span
+        class="math inline">\bar\beta\beta=4</span> at that end.</p>
+        <p><strong>Disconnected.</strong> The boundary conditions are
+        <span class="math inline">\bar\beta(0)\beta(0)=4</span> and
+        <span class="math inline">\bar\beta(s)=0</span>, the second
+        because the final state is the vacuum. With <span
+        class="math inline">\zeta=\beta(0)</span>, <span
+        class="math display">\Psi_1=-\int_0^s\bar\beta\,\dot\beta\,d\tau-s\varepsilon-4\log\zeta,\qquad
+        B\simeq(4K)!\,K^{-2K}\sum_{\rm saddles}C\,e^{K\Psi_1}.</span>
+        The solution is complex. Its complex conjugate is also a
+        solution, and the two contribute equally, so <span
+        class="math display">\frac{A_1}{(4K)!}\simeq
+        R^2\,e^{Ka_1}\cos^2\left(K\theta+\alpha\right),\qquad
+        a_1=4\log4-4+2\,\mathrm{Re}\,\Psi_1,\quad\theta=\mathrm{Im}\,\Psi_1
+        .</span> The smooth envelope of <span
+        class="math inline">A_1</span> has rate <span
+        class="math inline">a_1</span>, and the zeros of <span
+        class="math inline">B</span> sit where <span
+        class="math inline">K\theta+\alpha</span> is an odd multiple of
+        <span class="math inline">\pi/2</span>.</p>
+        <p><strong>Connected.</strong> Both ends carry <span
+        class="math inline">\bar\beta\beta=4</span>. <span
+        class="math inline">A_2</span> is positive, and I take the
+        solution that is symmetric under reflection about the midpoint
+        combined with complex conjugation, which makes the midpoint a
+        real phase-space point: <span
+        class="math inline">\bar\beta(s)=\beta(s)^*</span>. With <span
+        class="math inline">N_m=|\beta(s)|^2</span>, <span
+        class="math display">\Psi_2=N_m-2\,\mathrm{Re}\int_0^s\bar\beta\,\dot\beta\,d\tau-2s\varepsilon-4\log|\beta(0)|^2,\qquad
+        a_2=4\log4-4+\Psi_2 .</span> The quantity <span
+        class="math inline">\rho=N_m/4</span> is the mean number of
+        quanta at the midpoint in units of <span
+        class="math inline">4K</span>, which I read as the fraction that
+        passes through the wormhole. That reading is an assumption of
+        the model. The interaction changes the number of quanta, so
+        <span class="math inline">\rho</span> measures the occupation at
+        the midpoint and does not track which of the initial quanta
+        survive.</p>
+        <p>Both are two-point boundary-value problems for a pair of
+        ordinary differential equations. I solve them by shooting and by
+        collocation in <a href="c-vs-d-2/calculation-2/readme.html"
+        target="_blank" rel="noopener">calculation-2</a>; the two
+        methods agree to <span class="math inline">10^{-12}</span>.</p>
+        <p><strong>Which solutions.</strong> Shooting and collocation
+        solve the same stationary equations, so their agreement tests
+        the numerics and says nothing about the choice of solution.
+        Positivity of <span class="math inline">A_2</span> does not
+        single out one trajectory, and conjugation and parity generate
+        partners of both solutions. I follow only the pair that is
+        continuously connected to perturbation theory at small <span
+        class="math inline">\gamma</span>. I have not enumerated the
+        other complex solutions, and I have not shown that the
+        integration contour can be deformed through this pair. The
+        evidence that it controls the two weights is the comparison with
+        finite-<span class="math inline">K</span> numerics in the next
+        section, which covers <span
+        class="math inline">0.003\le\gamma\le0.3</span> at <span
+        class="math inline">s=1</span>, with spot checks at <span
+        class="math inline">s=1/2</span> and <span
+        class="math inline">s=2</span>. Outside that range its dominance
+        is assumed.</p>
+        <p><strong>Small <span
+        class="math inline">\gamma</span>.</strong> When <span
+        class="math inline">\gamma\to0</span> the disconnected solution
+        is <span class="math inline">\beta=\zeta e^{-\omega\tau}</span>
+        with <span class="math inline">\zeta^4=-1/(\gamma I)</span>,
+        which gives <span class="math inline">a_1=4\log4-2+2\log(\gamma
+        I)</span> and <span class="math inline">\theta=-\pi</span>.
+        These are the leading-order result of the first entry and its
+        sign <span class="math inline">(-1)^K</span>. The phase <span
+        class="math inline">e^{i\pi/4}</span> of <span
+        class="math inline">\zeta</span> is the minus sign of the
+        annihilation vertex. The first correction comes from the vertex
+        <span class="math inline">4\gamma\beta^3\bar\beta</span>, which
+        removes two quanta. Evaluated on the leading solution it is
+        purely imaginary: <span
+        class="math display">\theta=-\pi-c_\theta\sqrt\gamma+\ldots,\qquad
+        c_\theta=\frac{4}{\omega I^{3/2}}\left[\frac{1-e^{-6\omega
+        s}}{6\omega}-\frac{e^{-4\omega s}\left(1-e^{-2\omega
+        s}\right)}{2\omega}\right].</span> At <span
+        class="math inline">\omega=s=1</span> this is <span
+        class="math inline">c_\theta=5.209</span>, and the numerical
+        solution gives <span class="math inline">5.205</span> at <span
+        class="math inline">\gamma=10^{-4}</span>. This is the analytic
+        origin of the zeros of <span class="math inline">B</span> that
+        the first entry found numerically: a path that replaces one
+        four-quantum annihilation by two two-quantum steps comes with
+        the opposite sign and a relative weight of order <span
+        class="math inline">\gamma K</span>, and there are <span
+        class="math inline">K</span> places to make the replacement, so
+        these paths cannot be dropped once <span
+        class="math inline">K\sqrt\gamma</span> is of order one.</p>
+        <p>For the connected solution the limit <span
+        class="math inline">\gamma\to0</span> is free propagation, <span
+        class="math inline">\beta=2e^{\omega(s-\tau)+i\varphi}</span>
+        and <span class="math inline">\bar\beta=4/\beta</span>, with
+        <span class="math inline">a_2=-8\omega s</span> and <span
+        class="math inline">\rho=1</span>. The interaction selects the
+        phase: <span class="math inline">\Psi_2</span> is stationary,
+        and the midpoint is real, when <span
+        class="math inline">\tan\varphi=\coth\omega s</span>. To first
+        order in <span class="math inline">\gamma</span>, <span
+        class="math display">a_2=-8\omega
+        s+\gamma\left[-192s+\frac{128}{\omega}\tanh2\omega
+        s+\frac{16}{\omega}\sinh4\omega s\left(1-\frac{2}{\cosh^22\omega
+        s}\right)\right],</span> <span
+        class="math display">1-\rho=\frac{64\gamma}{\omega}\,\frac{\tfrac14\sinh^42\omega
+        s+\sinh^4\omega s}{\cosh^22\omega s}.</span> The term <span
+        class="math inline">-192\gamma s</span> is the quartic
+        self-energy of the quanta over the Euclidean time <span
+        class="math inline">2s</span>. The numerical solutions reproduce
+        both coefficients to four digits at <span
+        class="math inline">s=0.25,0.5,1,2,3</span>. At <span
+        class="math inline">\omega=s=1</span> the coefficient of <span
+        class="math inline">\gamma</span> in <span
+        class="math inline">a_2</span> is <span
+        class="math inline">306.3</span>, where the leading-order
+        formula of the first entry has <span
+        class="math inline">428.8</span>.</p>
+        <p>The first-order term of the disconnected rate has a closed
+        form as well, derived in the <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6.html"
+        target="_blank" rel="noopener">GPT-6 report</a>. With <span
+        class="math display">T(t)=\int_0^te^{-2\omega r}dr+e^{2\omega
+        t}\int_t^se^{-4\omega r}dr,\qquad\langle
+        F\rangle=\frac1I\int_0^se^{-4\omega t}F(t)\,dt ,</span> it reads
+        <span class="math display">a_1=4\log4-2+2\log(\gamma
+        I)+\frac{48\gamma}{I}\left(3\langle T\rangle^2-4\langle
+        T^2\rangle\right)+\ldots,\qquad c_\theta=\frac{8\langle
+        T\rangle}{\sqrt I} ,</span> and the expression for <span
+        class="math inline">c_\theta</span> equals the one above. The
+        coefficient of <span class="math inline">\gamma</span> is <span
+        class="math inline">-10.09</span>, <span
+        class="math inline">-16.70</span>, <span
+        class="math inline">-22.48</span>, <span
+        class="math inline">-23.96</span>, <span
+        class="math inline">-24.00</span> at <span
+        class="math inline">s=0.25,0.5,1,2,3</span>. Collocation
+        reproduces the first four to four digits; at <span
+        class="math inline">s=3</span> it gives <span
+        class="math inline">-24.08</span>, because there the coefficient
+        is a difference of nearly equal actions divided by <span
+        class="math inline">\gamma\sim10^{-10}</span>. At <span
+        class="math inline">\omega=s=1</span> the three coefficients
+        give <span class="math inline">f_{\rm
+        LO}-f=(428.8-306.3-22.5)\gamma=100\gamma</span>, the number
+        quoted above.</p>
+        <p><strong>Order of limits.</strong> The coefficient <span
+        class="math inline">306.3</span> is the slope of <span
+        class="math inline">a_2</span> after the large-<span
+        class="math inline">K</span> limit. At fixed <span
+        class="math inline">K</span> only the diagonal part of the
+        interaction contributes at first order in <span
+        class="math inline">\gamma</span>, and the slope of <span
+        class="math inline">K^{-1}\log A_2</span> at <span
+        class="math inline">\gamma=0</span> is <span
+        class="math inline">-2s\left(96+24/K+3/K^2\right)</span>, which
+        tends to <span class="math inline">-192s</span> at large <span
+        class="math inline">K</span>. The difference is the phase <span
+        class="math inline">\varphi</span>. On the free family the
+        first-order term is <span
+        class="math display">-192s-\frac{128}{\omega}\sinh2\omega
+        s\,\cos2\varphi-\frac{16}{\omega}\sinh4\omega s\,\cos4\varphi
+        ,</span> the free solutions are degenerate in <span
+        class="math inline">\varphi</span>, and the interaction picks
+        out one value only once <span class="math inline">K\gamma</span>
+        times these coefficients is large. So the limits of small <span
+        class="math inline">\gamma</span> and large <span
+        class="math inline">K</span> fail to commute for the connected
+        weight as well, and finite-<span class="math inline">K</span>
+        prefactors cannot be extrapolated to <span
+        class="math inline">\gamma=0</span>.</p>
+        <p>The first entry’s leading-order saddle, in which <span
+        class="math inline">\rho</span> obeys <span
+        class="math inline">c(1-\rho)=16\rho^2</span> with <span
+        class="math inline">c=e^{-4\omega s}/(\gamma I)</span>, is the
+        limit <span class="math inline">\gamma\to0</span> with <span
+        class="math inline">\gamma e^{4\omega s}</span> held fixed. For
+        large <span class="math inline">\omega s</span> the first-order
+        formulas for <span class="math inline">a_2</span> and <span
+        class="math inline">1-\rho</span> reduce to its expansion, <span
+        class="math inline">a_2\approx-8\omega s+8\gamma e^{4\omega
+        s}/\omega</span> and <span
+        class="math inline">1-\rho\approx4\gamma e^{4\omega
+        s}/\omega</span>, which checks that limit at its small-<span
+        class="math inline">\gamma e^{4\omega s}</span> end. At fixed
+        <span class="math inline">s</span> it gets the rate right as
+        <span class="math inline">\gamma\to0</span> but not the terms of
+        order <span class="math inline">\gamma</span>: the annihilated
+        fraction <span class="math inline">1-\rho</span> is smaller than
+        its leading-order value by a factor <span
+        class="math inline">C(\omega s)=0.16,\ 0.58,\ 0.95,\ 1.00</span>
+        at <span class="math inline">\omega s=0.25,0.5,1,2</span>.</p>
+        <h2 id="exact-numerics">Exact numerics</h2>
+        <p>To test the saddle rates I computed <span
+        class="math inline">B</span> and <span
+        class="math inline">A_2</span> at finite <span
+        class="math inline">K</span> to high precision (<a
+        href="c-vs-d-2/calculation-1/readme.html" target="_blank"
+        rel="noopener">calculation-1</a>). The first entry found that
+        double precision fails for <span
+        class="math inline">K\gtrsim12</span> and used 40-digit
+        diagonalization up to <span class="math inline">K=18</span>.
+        Here <span class="math inline">e^{-sH}</span> is expanded in
+        Chebyshev polynomials of <span class="math inline">H</span> in a
+        Fock space cut off at <span
+        class="math inline">n_{\max}=4K+80</span>, and the recurrence is
+        run in integer fixed-point arithmetic, which confines rounding
+        to the last bits and is fast enough to reach <span
+        class="math inline">K=200</span>. The results agree with the
+        first entry’s 40-digit data at <span
+        class="math inline">K=15</span> to nine decimal places in <span
+        class="math inline">\log A_1</span> and <span
+        class="math inline">\log A_2</span>. Raising the precision or
+        the cutoff changes the logarithms by less than <span
+        class="math inline">10^{-12}</span> at <span
+        class="math inline">K=40</span> and <span
+        class="math inline">100</span>, and the report’s independent
+        60-digit diagonalization agrees to <span
+        class="math inline">5\times10^{-14}</span> at the four points it
+        compared, all with <span class="math inline">K\le10</span>. The
+        cutoff has not been separately tested at <span
+        class="math inline">K=140</span> and <span
+        class="math inline">200</span>. “Exact” in what follows means
+        these values.</p>
+        <p>The figure shows both weights at <span
+        class="math inline">K=60</span> with the saddle rates and the
+        leading-order rates.</p>
+        <figure>
+        <img
+        src="c-vs-d-2/calculation-1/figures/rates_exact_vs_saddle.svg"
+        alt="Exact weights at K=60 compared with the K=\infty saddle rates and with leading-order perturbation theory." />
+        <figcaption aria-hidden="true">Exact weights at <span
+        class="math inline">K=60</span> compared with the <span
+        class="math inline">K=\infty</span> saddle rates and with
+        leading-order perturbation theory.</figcaption>
+        </figure>
+        <p>The saddle rates follow the exact curves over two decades of
+        <span class="math inline">\gamma</span>. The remaining offset is
+        the prefactor: both <span class="math inline">A_2/(4K)!</span>
+        and the envelope of <span class="math inline">A_1/(4K)!</span>
+        equal <span class="math inline">e^{K\,\rm rate}</span> times
+        <span class="math inline">K^{-1/2}</span> times a constant, and
+        at <span class="math inline">\gamma=0.035</span> the fitted
+        constants change by less than <span
+        class="math inline">0.01</span> in the logarithm between <span
+        class="math inline">K=60</span> and <span
+        class="math inline">K=200</span>.</p>
+        <p>Dividing the exact <span
+        class="math inline">B/\sqrt{(4K)!}</span> by the saddle envelope
+        <span class="math inline">e^{Ka_1/2}</span> leaves a signal that
+        varies by a factor of order one (its scale falls as <span
+        class="math inline">K^{-1/4}</span>), while <span
+        class="math inline">B</span> itself varies by sixty orders of
+        magnitude across the plot:</p>
+        <figure>
+        <img
+        src="c-vs-d-2/calculation-1/figures/flattened_amplitude.svg"
+        alt="The disconnected amplitude at K=40 divided by its K=\infty envelope." />
+        <figcaption aria-hidden="true">The disconnected amplitude at
+        <span class="math inline">K=40</span> divided by its <span
+        class="math inline">K=\infty</span> envelope.</figcaption>
+        </figure>
+        <p>The zeros are evenly spaced in the saddle phase. Measured in
+        units of <span class="math inline">K\theta/\pi</span>, the mean
+        spacing between consecutive zeros is <span
+        class="math inline">0.958</span>, <span
+        class="math inline">0.989</span>, <span
+        class="math inline">0.996</span>, <span
+        class="math inline">0.997</span> at <span
+        class="math inline">K=10,40,100,140</span>, approaching one as
+        <span class="math inline">1-0.43/K</span>.</p>
+        <p>The connected saddle also predicts the occupation of the
+        midpoint state <span class="math inline">|\psi\rangle</span>.
+        Exact values of <span class="math inline">\langle
+        n\rangle/4K</span> at <span class="math inline">K=40</span> and
+        <span class="math inline">60</span> extrapolate linearly in
+        <span class="math inline">1/K</span> to <span
+        class="math inline">0.57665</span> at <span
+        class="math inline">\gamma=0.005</span> and <span
+        class="math inline">0.22496</span> at <span
+        class="math inline">\gamma=0.035</span>; the saddle values of
+        <span class="math inline">\rho</span> are <span
+        class="math inline">0.57668</span> and <span
+        class="math inline">0.22497</span>.</p>
+        <p>Away from <span class="math inline">s=1</span> I made two
+        spot checks at <span class="math inline">K=30</span> and <span
+        class="math inline">60</span>. The finite-<span
+        class="math inline">K</span> crossovers at <span
+        class="math inline">\delta=1</span> are <span
+        class="math inline">0.2171</span> and <span
+        class="math inline">0.2221</span> at <span
+        class="math inline">s=1/2</span>, and <span
+        class="math inline">0.001023</span> and <span
+        class="math inline">0.001066</span> at <span
+        class="math inline">s=2</span>. Linear extrapolation in <span
+        class="math inline">1/K</span> gives <span
+        class="math inline">0.2271</span> and <span
+        class="math inline">0.00111</span>; the saddle values are <span
+        class="math inline">0.2273</span> and <span
+        class="math inline">0.00111</span>.</p>
+        <p><strong>The crossover at finite <span
+        class="math inline">K</span>.</strong> Because <span
+        class="math inline">A_1</span> has zeros, the crossover must be
+        defined through its envelope. The first entry drew straight
+        lines through the local maxima of <span class="math inline">\log
+        A_1</span>. Knowing the phase <span
+        class="math inline">\theta(\gamma)</span> allows a cleaner
+        definition: with <span
+        class="math inline">r=B\,e^{-Ka_1/2}/\sqrt{(4K)!}</span> and
+        <span class="math inline">\phi=K\theta</span>, the combination
+        <span class="math inline">R^2=r^2+(dr/d\phi)^2</span> is smooth
+        and equals the squared envelope up to relative <span
+        class="math inline">O(1/K)</span>. The table gives the crossover
+        at <span class="math inline">\omega=s=\delta=1</span> by both
+        definitions.</p>
+        <p><span class="math display">
+        \begin{array}{c|cc}
+        K &amp; \gamma_*\ (\text{quadrature envelope}) &amp; \gamma_*\
+        (\text{local maxima}) \\
+        \hline
+        10 &amp; 0.0290 &amp; 0.0414\\
+        15 &amp; 0.0311 &amp; 0.0387\\
+        20 &amp; 0.0319 &amp; 0.0366\\
+        30 &amp; 0.0330 &amp; 0.0364\\
+        40 &amp; 0.0334 &amp; 0.0361\\
+        60 &amp; 0.0340 &amp; 0.0359\\
+        80 &amp; 0.0343 &amp; 0.0358\\
+        100 &amp; 0.0345 &amp; 0.0358\\
+        140 &amp; 0.0346 &amp; 0.0354\\
+        200 &amp; 0.0348 &amp; 0.0355\\
+        \hline
+        \infty\ (\text{saddle}) &amp; 0.0351 &amp; 0.0351
+        \end{array}
+        </span></p>
+        <figure>
+        <img src="c-vs-d-2/calculation-1/figures/crossover_vs_K.svg"
+        alt="Finite-K crossover against 1/K by both envelope definitions." />
+        <figcaption aria-hidden="true">Finite-<span
+        class="math inline">K</span> crossover against <span
+        class="math inline">1/K</span> by both envelope
+        definitions.</figcaption>
+        </figure>
+        <p>The quadrature sequence approaches the saddle value smoothly,
+        and the local-maxima sequence approaches it with some scatter. A
+        fit of the quadrature values to <span
+        class="math inline">g_0+g_1/K+g_2/K^2</span> gives <span
+        class="math inline">g_0=0.03515</span>, <span
+        class="math inline">0.03511</span>, <span
+        class="math inline">0.03512</span> when the smallest <span
+        class="math inline">K</span> kept is <span
+        class="math inline">30</span>, <span
+        class="math inline">40</span>, <span
+        class="math inline">60</span>, against <span
+        class="math inline">0.03513</span> from the saddles. The
+        finite-<span class="math inline">K</span> data fix <span
+        class="math inline">0.0351</span> and no further digit. The two
+        definitions differ at finite <span class="math inline">K</span>
+        because their envelopes differ by a <span
+        class="math inline">K</span>-independent factor, which moves
+        <span class="math inline">\gamma_*</span> by an amount of order
+        <span class="math inline">1/K</span>.</p>
+        <p>Only the quadrature definition uses the saddle functions
+        <span class="math inline">a_1</span> and <span
+        class="math inline">\theta</span>. The local-maxima definition
+        works from the raw peaks of <span class="math inline">\log
+        A_1</span>. The report made a third estimate that is also free
+        of saddle input. It locates the local minima of <span
+        class="math inline">K^{-1}\log(A_2/A_1)</span> directly in the
+        scans and interpolates between the two minima that bracket <span
+        class="math inline">\delta=1</span>. This gives <span
+        class="math inline">0.03454</span>, <span
+        class="math inline">0.03472</span>, <span
+        class="math inline">0.03487</span>, <span
+        class="math inline">0.03494</span>, <span
+        class="math inline">0.03499</span> at <span
+        class="math inline">K=40,60,100,140,200</span>, which I
+        reproduced, and it extrapolates to <span
+        class="math inline">0.0351</span> as well.</p>
+        <h2 id="the-phase-boundary">The phase boundary</h2>
+        <p>Let <span class="math inline">f(\gamma,s)=a_2-a_1</span> be
+        the large-<span class="math inline">K</span> rate of <span
+        class="math inline">A_2/A_1^{\rm env}</span>. The connected
+        weight wins when <span class="math inline">f&gt;\delta</span>.
+        At <span class="math inline">\omega=s=1</span>, on the branch I
+        follow, <span class="math inline">f</span> is positive and
+        decreases monotonically over the whole range computed, <span
+        class="math inline">10^{-7}&lt;\gamma&lt;3\times10^5</span>,
+        from <span class="math inline">23.5</span> to <span
+        class="math inline">4.5\times10^{-7}</span>. There is then
+        exactly one transition for each <span
+        class="math inline">\delta</span> in the sampled range of <span
+        class="math inline">f</span>, as the first entry concluded. For
+        this to hold for every <span
+        class="math inline">\delta&gt;0</span>, <span
+        class="math inline">f</span> must keep falling to zero beyond
+        the range and the branch must stay dominant throughout, and I
+        have shown neither. The location of the transition differs from
+        the first entry’s:</p>
+        <p><span class="math display">
+        \begin{array}{c|cccc}
+        \delta &amp; \gamma_*\ (\text{saddle}) &amp; \gamma_*\
+        (\text{leading order}) &amp; \text{ratio} &amp; \rho_* \\
+        \hline
+        0.1 &amp; 0.750 &amp; 7.37 &amp; 0.10 &amp; 0.02\\
+        0.25 &amp; 0.245 &amp; 1.16 &amp; 0.21 &amp; 0.05\\
+        0.5 &amp; 0.0977 &amp; 0.280 &amp; 0.35 &amp; 0.11\\
+        1 &amp; 0.0351 &amp; 0.0654 &amp; 0.54 &amp; 0.22\\
+        2 &amp; 0.0106 &amp; 0.0141 &amp; 0.75 &amp; 0.43\\
+        3 &amp; 0.00455 &amp; 0.00533 &amp; 0.85 &amp; 0.60\\
+        4 &amp; 0.00228 &amp; 0.00249 &amp; 0.91 &amp; 0.72\\
+        6 &amp; 0.000700 &amp; 0.000723 &amp; 0.97 &amp; 0.88
+        \end{array}
+        </span></p>
+        <p>Here <span class="math inline">\rho_*</span> is the fraction
+        of quanta threading the wormhole on the connected side of the
+        transition.</p>
+        <figure>
+        <img src="c-vs-d-2/calculation-2/figures/phase_boundary.svg"
+        alt="Large-K phase boundary at \omega=s=1: saddle points against leading-order perturbation theory." />
+        <figcaption aria-hidden="true">Large-<span
+        class="math inline">K</span> phase boundary at <span
+        class="math inline">\omega=s=1</span>: saddle points against
+        leading-order perturbation theory.</figcaption>
+        </figure>
+        <p>Three features are worth stating.</p>
+        <ul>
+        <li>Leading-order perturbation theory is accurate when the
+        transition sits at weak nonlinearity, which at <span
+        class="math inline">s=1</span> means <span
+        class="math inline">\delta\gtrsim4</span> for agreement within
+        <span class="math inline">10\%</span>. It is also accurate at
+        large <span class="math inline">s</span>: at <span
+        class="math inline">\delta=1</span> the ratio of the saddle
+        value to the leading-order value is <span
+        class="math inline">0.41</span>, <span
+        class="math inline">0.54</span>, <span
+        class="math inline">0.78</span>, <span
+        class="math inline">0.95</span>, <span
+        class="math inline">0.998</span> at <span
+        class="math inline">s=0.5,1,1.5,2,3</span>.</li>
+        <li>At small <span class="math inline">\delta</span> the scaling
+        changes. Leading order gives <span
+        class="math inline">\gamma_*\propto\delta^{-2}</span>. The
+        saddle rate falls off nearly as <span
+        class="math inline">1/\gamma</span>: the product <span
+        class="math inline">\gamma f</span> rises slowly from <span
+        class="math inline">0.108</span> at <span
+        class="math inline">\gamma=30</span> to <span
+        class="math inline">0.136</span> at <span
+        class="math inline">\gamma=3\times10^5</span> and appears to
+        level off near <span class="math inline">0.14</span> (see the
+        dilute limit below), so <span
+        class="math inline">\gamma_*\propto\delta^{-1}</span> up to
+        slowly varying factors. The disconnected phase takes over at
+        much weaker coupling than the first entry estimated. This part
+        of the boundary lies at strong coupling, where the dominance of
+        the branch is not tested.</li>
+        <li>At <span class="math inline">s=1</span> the threading
+        fraction <span class="math inline">\rho_*</span> at the
+        transition is within <span class="math inline">0.01</span> of
+        its leading-order value, which is fixed by <span
+        class="math inline">\delta/2=\rho_*-\log(1-\rho_*)</span>, for
+        every <span class="math inline">\delta</span> between <span
+        class="math inline">0.01</span> and <span
+        class="math inline">8</span>. What moves is the coupling at
+        which a given <span class="math inline">\rho_*</span> is
+        reached. The agreement depends on <span
+        class="math inline">s</span>. At <span
+        class="math inline">\delta=1</span> the two values are <span
+        class="math inline">0.222</span> against <span
+        class="math inline">0.234</span> at <span
+        class="math inline">s=1.25</span>, they merge at larger <span
+        class="math inline">s</span>, and at <span
+        class="math inline">s=1/2</span> the saddle gives <span
+        class="math inline">\rho_*=0.30</span> against <span
+        class="math inline">0.23</span>.</li>
+        </ul>
+        <h2 id="what-changes-in-the-first-entry">What changes in the
+        first entry</h2>
+        <ul>
+        <li><strong>The large-<span class="math inline">K</span>
+        value.</strong> <span
+        class="math inline">\gamma_*^{(\infty)}=0.0654</span> is the
+        leading-order perturbative value. The large-<span
+        class="math inline">K</span> limit of the model at <span
+        class="math inline">\omega=s=\delta=1</span> is <span
+        class="math inline">\gamma_*=0.0351</span>.</li>
+        <li><strong>The “finite-<span class="math inline">K</span>
+        suppression”.</strong> The first entry, following the Opus 4.8
+        report, read the gap between the numerical crossover near <span
+        class="math inline">0.039</span> and <span
+        class="math inline">0.0654</span> as a finite-<span
+        class="math inline">K</span> effect. It is not: the gap is still
+        there at <span class="math inline">K=\infty</span>. The same
+        report estimated that the neglected terms shift the exponent by
+        <span class="math inline">O(1)</span>; the shift is <span
+        class="math inline">O(K)</span>.</li>
+        <li><strong>The plateau.</strong> The envelope crossover was
+        described as flat near <span
+        class="math inline">0.038</span>–<span
+        class="math inline">0.041</span> with no downward drift. With
+        the same local-maxima definition and a larger range of <span
+        class="math inline">K</span> it falls from <span
+        class="math inline">0.041</span> at <span
+        class="math inline">K=10</span> to <span
+        class="math inline">0.0355</span> at <span
+        class="math inline">K=200</span>, with some scatter along the
+        way. The range <span class="math inline">K\le18</span> was too
+        short to see this.</li>
+        <li><strong>The diagonal resummation</strong> of the first
+        entry’s calculation-3 gave a crossover near <span
+        class="math inline">0.027</span>. The terms that change <span
+        class="math inline">n</span> by two, which it omits, are as
+        large as the diagonal ones. I have not isolated them as the only
+        source of its error.</li>
+        <li><strong>The zeros of <span
+        class="math inline">B</span></strong> are not a finite-<span
+        class="math inline">K</span> complication. They are the
+        interference of two complex-conjugate saddles and persist at all
+        <span class="math inline">K</span>, with spacing <span
+        class="math inline">\Delta\gamma\approx\pi/(K|\theta&#39;(\gamma)|)</span>.
+        On the disconnected side of the transition each zero opens a
+        sliver of <span class="math inline">\gamma</span> in which the
+        connected weight is the larger one. Linearizing the cosine gives
+        the half-width of a sliver, <span
+        class="math inline">\Delta\gamma\approx\sqrt{C_2/C_1}\,e^{-K(\delta-f)/2}/(K|\theta&#39;|)</span>,
+        with <span class="math inline">C_1</span> and <span
+        class="math inline">C_2</span> the prefactors of the two
+        envelopes. At a fixed rate gap <span
+        class="math inline">\delta-f&gt;0</span> the slivers are
+        exponentially narrow in <span class="math inline">K</span>, and
+        the envelope comparison is the right one at large <span
+        class="math inline">K</span>. Within a distance of order <span
+        class="math inline">1/K</span> of <span
+        class="math inline">\gamma_*</span> the exponential is of order
+        one, and the slivers are comparable to the spacing of the
+        zeros.</li>
+        <li><strong>What stands.</strong> For every <span
+        class="math inline">\delta&gt;0</span> the connected weight
+        dominates at small enough coupling, and the leading-order
+        formulas are correct in the regime where they predict a
+        transition at weak nonlinearity.</li>
+        </ul>
+        <h2 id="doubts-about-the-gravitational-reading">Doubts about the
+        gravitational reading</h2>
+        <p>These concern what the oscillator says about wormholes, not
+        the oscillator results.</p>
+        <p><strong>The transition is not at weak coupling.</strong> At
+        <span class="math inline">\delta=1</span>, <span
+        class="math inline">s=1</span> the quartic energy of the initial
+        dust state is <span
+        class="math inline">24\gamma_*/\omega=0.84</span> of its
+        harmonic energy. The picture of nearly free dust with a rare
+        self-annihilation process holds only when <span
+        class="math inline">24\gamma_*\ll1</span>; requiring <span
+        class="math inline">24\gamma_*&lt;0.1</span> needs <span
+        class="math inline">\delta&gt;3.1</span>. For smaller action
+        costs, the matter on both saddles is strongly self-interacting,
+        and in a gravitational setting that interaction energy would
+        backreact at the same order as the dust mass.</p>
+        <p><strong>Most of the dust annihilates on the connected saddle
+        too.</strong> At the <span class="math inline">\delta=1</span>
+        transition only <span class="math inline">22\%</span> of the
+        quanta thread the wormhole, and a majority threads it only for
+        <span class="math inline">\delta&gt;2.4</span>. The model
+        charges the same <span class="math inline">\Delta I</span>
+        whether the wormhole carries all of the dust or a small
+        fraction. In the solutions of <a
+        href="https://arxiv.org/abs/2307.14416" target="_blank"
+        rel="noopener">AS<span class="math inline">^2</span></a> the
+        geometry depends on the mass of the shell that passes through
+        it, so it is natural to let the action cost depend on <span
+        class="math inline">\rho</span>, and the wormhole may not exist
+        at all below some threading fraction. The identity <span
+        class="math inline">A_2=\sum_n|\langle n|\psi\rangle|^2</span>
+        makes the issue plain: the disconnected weight is the empty
+        sector at full weight, and the connected candidate charges every
+        sector the same <span class="math inline">e^{-K\delta}</span>
+        however few quanta it holds. A cost <span
+        class="math inline">\delta(\rho)</span> that rises as <span
+        class="math inline">\rho</span> falls would favor the
+        disconnected side and could change the character of the
+        transition. The oscillator does not say what <span
+        class="math inline">\delta(\rho)</span> should be.</p>
+        <p><strong>The disconnected saddle is complex.</strong> In the
+        oscillator, the self-annihilating configuration is a pair of
+        complex solutions, and the one-sided amplitude <span
+        class="math inline">B</span> has zeros. If the analogy holds,
+        the disconnected gravitational contribution with this kind of
+        source need not come from a real Euclidean solution, and
+        searching for one could miss it. The oscillator suggests this
+        and does not require it.</p>
+        <h2 id="the-dilute-limit">The dilute limit</h2>
+        <p>The doubts above are sharpest when <span
+        class="math inline">\delta</span> is of order one. Brian’s
+        question on reading the draft was what happens when <span
+        class="math inline">\delta\gg1</span>: if <span
+        class="math inline">\Delta I=K\delta</span> is of order <span
+        class="math inline">1/G</span>, this is the regime in which the
+        number of quanta is small compared with <span
+        class="math inline">1/G</span>, which looks like weak
+        backreaction. The model simplifies a great deal there, and the
+        simplification has a price. The supporting numbers are from
+        <code>large_delta.py</code> in <a
+        href="c-vs-d-2/calculation-2/readme.html" target="_blank"
+        rel="noopener">calculation-2</a> and
+        <code>large_delta_check.py</code> in <a
+        href="c-vs-d-2/calculation-1/readme.html" target="_blank"
+        rel="noopener">calculation-1</a>.</p>
+        <p><strong>An exact restatement.</strong> By the identity of the
+        second section, <span
+        class="math inline">A_1/A_2=P_0=|\langle0|\hat\psi\rangle|^2</span>
+        is the probability that the normalized state <span
+        class="math inline">|\hat\psi\rangle=|\psi\rangle/\sqrt{A_2}</span>,
+        with <span
+        class="math inline">|\psi\rangle=e^{-sH}(a^\dagger)^{4K}|0\rangle</span>,
+        is empty. The connected weight wins exactly when <span
+        class="math display">P_0&lt;e^{-\Delta I}.</span> The wormhole
+        dominates when the state produced by the Euclidean evolution
+        over the time <span class="math inline">s</span> is empty with
+        probability less than <span class="math inline">e^{-\Delta
+        I}</span>. This holds for any <span class="math inline">K</span>
+        and any coupling. It relies on the connected candidate including
+        the empty sector. If only the non-empty sectors were discounted
+        and compared with the empty one, the condition would be <span
+        class="math inline">P_0&lt;1/(1+e^{\Delta I})</span>, which
+        agrees at leading exponential order and differs at finite cost.
+        <span class="math inline">P_0</span> is a property of a
+        Euclidean state. It is not a decay probability in real time, and
+        the model contains no real-time lifetime.</p>
+        <p><strong>Closed forms.</strong> As <span
+        class="math inline">\gamma\to0</span> at fixed <span
+        class="math inline">s</span> the connected rate is that of free
+        propagation, <span class="math inline">a_2\to-8\omega s</span>,
+        and the disconnected rate is the leading-order one, <span
+        class="math inline">a_1\to4\log4-2+2\log(\gamma I)</span>. So
+        for the envelope of <span class="math inline">P_0</span> <span
+        class="math display">\frac1K\log P_0^{\rm
+        env}=2\log\frac{\gamma}{\gamma_0}+O(\gamma),\qquad\gamma_0=\frac{e^{1-4\omega
+        s}}{16\,I(s)},\qquad
+        \gamma_*=\gamma_0\,e^{-\delta/2}\left[1+O(\gamma_*)\right].</span>
+        The correction is of order <span
+        class="math inline">\gamma</span> in the rate, so it is of order
+        <span class="math inline">K\gamma</span> in <span
+        class="math inline">\log P_0</span>, and the actual <span
+        class="math inline">P_0</span> still vanishes at the zeros of
+        <span class="math inline">B</span>. Per group of four quanta,
+        the action cost <span class="math inline">\delta</span> plus the
+        propagation cost <span class="math inline">8\omega s</span> is
+        set against the logarithm of the annihilation weight: <span
+        class="math inline">\delta+8\omega
+        s=2\log\left(e/16I\gamma_*\right)</span>. At <span
+        class="math inline">\omega=s=1</span>, <span
+        class="math inline">\gamma_0=0.01268</span> and</p>
+        <p><span class="math display">
+        \begin{array}{c|cccccc}
+        \delta &amp; \gamma_*\ (\text{saddle}) &amp;
+        \gamma_0e^{-\delta/2} &amp; \text{saddle}/\text{closed form}
+        &amp; \text{saddle}/\text{leading order} &amp; 1-\rho_* &amp;
+        24\gamma_* \\
+        \hline
+        4 &amp; 2.28\times10^{-3} &amp; 1.72\times10^{-3} &amp; 1.328
+        &amp; 0.914 &amp; 0.275 &amp; 0.055\\
+        6 &amp; 7.00\times10^{-4} &amp; 6.31\times10^{-4} &amp; 1.109
+        &amp; 0.969 &amp; 0.117 &amp; 0.017\\
+        8 &amp; 2.41\times10^{-4} &amp; 2.32\times10^{-4} &amp; 1.039
+        &amp; 0.988 &amp; 0.046 &amp; 0.0058\\
+        10 &amp; 8.66\times10^{-5} &amp; 8.54\times10^{-5} &amp; 1.014
+        &amp; 0.996 &amp; 0.017 &amp; 0.0021\\
+        12 &amp; 3.16\times10^{-5} &amp; 3.14\times10^{-5} &amp; 1.005
+        &amp; 0.998 &amp; 0.0064 &amp; 0.0008\\
+        16 &amp; 4.256\times10^{-6} &amp; 4.253\times10^{-6} &amp;
+        1.0007 &amp; 0.9998 &amp; 0.0009 &amp; 0.0001
+        \end{array}
+        </span></p>
+        <p>The closed form is the third column. “Leading order” in the
+        fifth is the full leading-order saddle of the first entry, as in
+        the table of the previous section, and its values are not shown
+        here.</p>
+        <p>The fraction of the dust that annihilates on the connected
+        saddle follows from the first-order formula for <span
+        class="math inline">1-\rho</span>: <span
+        class="math inline">1-\rho_*\simeq C(\omega
+        s)\,e^{1-\delta/2}</span>, with <span
+        class="math inline">C(1)=0.953</span>. At <span
+        class="math inline">\delta=12</span> this gives <span
+        class="math inline">0.0064</span>. The transition becomes all or
+        nothing: every quantum threads the wormhole, or every quantum
+        annihilates.</p>
+        <p><strong>Finite <span class="math inline">K</span>.</strong>
+        In this corner large <span class="math inline">K</span> is not
+        needed. For <span class="math inline">K^2\gamma\ll1</span> the
+        amplitude <span class="math inline">B</span> is the
+        leading-order one, and <span
+        class="math inline">A_2\to(4K)!\,e^{-8K\omega s}</span>, so
+        <span
+        class="math display">P_0\simeq\frac{(4K)!}{(K!)^2}\left(\frac{\gamma\,I\,e^{4\omega
+        s}}{K}\right)^{2K}</span> and the transition is at <span
+        class="math display">\gamma_*(K,\delta)=\frac{K}{I}\left[\frac{(K!)^2}{(4K)!}\right]^{1/2K}e^{-4\omega
+        s-\delta/2}.</span> This exceeds <span
+        class="math inline">\gamma_0e^{-\delta/2}</span> by a factor
+        that is <span class="math inline">16/(e\sqrt{24})=1.20</span> at
+        <span class="math inline">K=1</span> and tends to one as <span
+        class="math inline">(\pi K/2)^{1/4K}</span>. Here <span
+        class="math inline">B</span> has no zero below the transition,
+        so the crossover is the plain solution of <span
+        class="math inline">A_1=A_2e^{-K\delta}</span> and no envelope
+        is involved. The ratio of the exact crossover to this formula at
+        <span class="math inline">\omega=s=1</span> is</p>
+        <p><span class="math display">
+        \begin{array}{c|ccccc}
+        \delta &amp; K=1 &amp; K=3 &amp; K=8 &amp; K=20 &amp; K=30 \\
+        \hline
+        8 &amp; 0.985 &amp; 1.000 &amp; 1.033 &amp; - &amp; - \\
+        12 &amp; 0.998 &amp; 0.999 &amp; 1.002 &amp; 1.008 &amp; 1.015\\
+        16 &amp; 0.9997 &amp; 0.9999 &amp; 1.0002 &amp; 1.0009 &amp;
+        1.0016\\
+        20 &amp; 1.0000 &amp; 1.0000 &amp; 1.0000 &amp; 1.0001 &amp;
+        1.0002
+        \end{array}
+        </span></p>
+        <p>The finite-<span class="math inline">K</span> formula holds
+        down to a single group of four quanta, where the <span
+        class="math inline">K=\infty</span> closed form <span
+        class="math inline">\gamma_0e^{-\delta/2}</span> is off by the
+        factor <span class="math inline">1.20</span>. The deviation
+        grows with <span class="math inline">K</span> because of the
+        factor <span class="math inline">\cos(5.21K\sqrt\gamma)</span>:
+        the leading-order amplitude needs <span
+        class="math inline">K^2\gamma_*\ll0.09</span>, which at <span
+        class="math inline">s=1</span> means <span
+        class="math inline">\delta</span> comfortably above <span
+        class="math inline">4\log K-3.9</span>, with equality marking
+        the onset of interference. At <span
+        class="math inline">\delta=8</span> and <span
+        class="math inline">K\ge20</span> the transition lies beyond the
+        first zero of <span class="math inline">B</span>, and the
+        envelope definition is needed again. So the simplification
+        belongs to large <span class="math inline">\delta</span> at
+        fixed <span class="math inline">K</span>. At fixed large <span
+        class="math inline">\delta</span> the zeros return once <span
+        class="math inline">K</span> is of order <span
+        class="math inline">e^{\delta/4}</span>.</p>
+        <p><strong>Fixed coupling and fixed action.</strong> In the
+        gravitational reading <span class="math inline">g</span> and
+        <span class="math inline">\Delta I</span> are given, and <span
+        class="math inline">K</span> is the number of quanta one chooses
+        to send in. With <span class="math inline">\gamma=gK</span> and
+        <span class="math inline">\delta=\Delta I/K</span> the boundary
+        <span class="math inline">f(\gamma)=\delta</span> reads <span
+        class="math inline">\gamma f(\gamma)=g\,\Delta I</span>. At
+        <span class="math inline">\omega=s=1</span> the function <span
+        class="math inline">\gamma f(\gamma)</span> increases
+        monotonically over the whole range computed, <span
+        class="math inline">10^{-7}&lt;\gamma&lt;3\times10^5</span>. So
+        at the level of the smooth rate more quanta always help at fixed
+        <span class="math inline">g</span> and <span
+        class="math inline">\Delta I</span>, and the connected weight
+        wins the envelope comparison when <span
+        class="math inline">K&gt;K_{\min}=\Delta I/\delta_*</span>,
+        where <span class="math inline">\delta_*</span> depends on the
+        product <span class="math inline">g\,\Delta I</span> alone:</p>
+        <p><span class="math display">
+        \begin{array}{c|ccccccc}
+        g\,\Delta I &amp; 10^{-5} &amp; 10^{-4} &amp; 10^{-3} &amp;
+        10^{-2} &amp; 0.03 &amp; 0.05 &amp; 0.1 \\
+        \hline
+        \delta_* &amp; 20.3 &amp; 15.1 &amp; 9.6 &amp; 3.8 &amp; 1.3
+        &amp; 0.47 &amp; 0.010\\
+        K_{\min}/\Delta I &amp; 0.049 &amp; 0.066 &amp; 0.104 &amp; 0.27
+        &amp; 0.78 &amp; 2.1 &amp; 98
+        \end{array}
+        </span></p>
+        <p>For <span class="math inline">g\,\Delta I\ll\gamma_0</span>
+        the closed form applies, <span
+        class="math display">K_{\min}=\frac{\Delta I}{2L},\qquad
+        L=\log\frac{\gamma_0}{g\,K_{\min}},</span> taking the smaller
+        root for <span class="math inline">K_{\min}</span>, and it
+        agrees with the table to <span class="math inline">0.4\%</span>
+        at <span class="math inline">g\,\Delta I=10^{-3}</span>.</p>
+        <p>This rearrangement takes the large-<span
+        class="math inline">K</span> limit at fixed <span
+        class="math inline">\gamma</span>. Sending <span
+        class="math inline">K\to\infty</span> at fixed <span
+        class="math inline">g</span> sends <span
+        class="math inline">\gamma\to\infty</span> too, so using it
+        there assumes that the large-<span class="math inline">K</span>
+        estimate is uniform in <span class="math inline">\gamma</span>.
+        I have not tested that beyond <span
+        class="math inline">\gamma=0.3</span> at <span
+        class="math inline">s=1</span>.</p>
+        <p><strong>Strong coupling.</strong> Whether a transition exists
+        at all for a given <span class="math inline">g\,\Delta I</span>
+        depends on how far <span class="math inline">\gamma f</span>
+        grows. The report continued the branch from <span
+        class="math inline">\gamma=300</span> to <span
+        class="math inline">10^4</span> and found an identity for the
+        slope, <span class="math display">\frac{d}{d\gamma}\left(\gamma
+        f\right)=4\log\frac{|\zeta_d|^2}{|\zeta_c|^2},</span> where
+        <span class="math inline">\zeta_d</span> and <span
+        class="math inline">\zeta_c</span> are the initial values <span
+        class="math inline">\beta(0)</span> of the disconnected and the
+        connected solution. I extended the continuation to <span
+        class="math inline">\gamma=3\times10^5</span>
+        (<code>strong_coupling.py</code> in <a
+        href="c-vs-d-2/calculation-2/readme.html" target="_blank"
+        rel="noopener">calculation-2</a>). The identity agrees with a
+        finite difference of <span class="math inline">\gamma f</span>
+        along the path to <span
+        class="math inline">3\times10^{-4}</span>, which checks the
+        actions against the initial data.</p>
+        <p><span class="math display">
+        \begin{array}{c|cccccc}
+        \gamma &amp; 10 &amp; 10^2 &amp; 10^3 &amp; 10^4 &amp; 10^5
+        &amp; 3\times10^5 \\
+        \hline
+        \gamma f &amp; 0.1002 &amp; 0.1152 &amp; 0.1249 &amp; 0.1309
+        &amp; 0.1346 &amp; 0.1357\\
+        \gamma\,d(\gamma f)/d\gamma &amp; 0.0079 &amp; 0.0053 &amp;
+        0.0033 &amp; 0.0020 &amp; 0.0012 &amp; 0.0009
+        \end{array}
+        </span></p>
+        <p>The slope is positive throughout, so <span
+        class="math inline">\gamma f</span> is still increasing at the
+        end of the table. Its logarithmic derivative, the last row,
+        falls as a power of <span class="math inline">\gamma</span> with
+        an exponent that drifts from <span
+        class="math inline">0.17</span> to <span
+        class="math inline">0.24</span>. Fits of the tail to <span
+        class="math inline">F_\infty-c\,\gamma^{-p}</span> give <span
+        class="math inline">F_\infty</span> between <span
+        class="math inline">0.139</span> and <span
+        class="math inline">0.140</span> for every fitting window I
+        tried. So on this branch <span class="math inline">\gamma
+        f</span> appears to converge to about <span
+        class="math inline">0.14</span>, and for <span
+        class="math inline">g\,\Delta I</span> above that value the
+        smooth rate would have no transition at any <span
+        class="math inline">K</span>. This is an extrapolation, and the
+        dominance of the branch at these couplings is untested.</p>
+        <p><strong>Integer <span class="math inline">K</span>.</strong>
+        That more quanta help is a statement about the smooth rate. The
+        exact competition at integer <span class="math inline">K</span>
+        is not monotone. The report gives an example at <span
+        class="math inline">g=0.01</span> and <span
+        class="math inline">\Delta I=3</span>, where the winner
+        alternates over <span class="math inline">K=1,2,3,4</span>. This
+        is not special to small <span class="math inline">K</span>.
+        <code>fixed_g_scan.py</code> in <a
+        href="c-vs-d-2/calculation-1/readme.html" target="_blank"
+        rel="noopener">calculation-1</a> evaluates the exact weights at
+        <span class="math inline">g\,\Delta I=0.03</span> for three
+        values of <span class="math inline">\Delta I</span>:</p>
+        <p><span class="math display">
+        \begin{array}{ccc|c|cc}
+        \Delta I &amp; g &amp; K\ \text{scanned} &amp; K_{\min}\
+        (\text{smooth}) &amp; \text{connected wins for all scanned
+        }K&gt; &amp; \text{and also at }K= \\
+        \hline
+        3 &amp; 1/100 &amp; 1\text{ to }30 &amp; 2.3 &amp; 6 &amp; 2,\
+        4,\ 5\\
+        30 &amp; 1/1000 &amp; 8\text{ to }45 &amp; 23.3 &amp; 25 &amp;
+        24\\
+        90 &amp; 1/3000 &amp; 30\text{ to }95 &amp; 70.0 &amp; 71 &amp;
+        56,\ 66,\ 69
+        \end{array}
+        </span></p>
+        <p>Two effects are at work. The logarithm of the envelope ratio
+        <span class="math inline">A_2e^{-\Delta I}/A_1^{\rm env}</span>
+        changes by <span class="math inline">D=d(\gamma
+        f)/d\gamma</span> per unit of <span
+        class="math inline">K</span>, here <span
+        class="math inline">D=0.52</span>, so the finite-<span
+        class="math inline">K</span> prefactors, which are of order one
+        in that logarithm, move the crossing by a few integers. And
+        below the crossing the connected side wins any integer <span
+        class="math inline">K</span> that lands close enough to a zero
+        of <span class="math inline">B</span>. Successive integers
+        sample the phase <span class="math inline">K\theta(gK)</span> in
+        steps of order one, so I estimate that this happens for a number
+        of integers of order <span class="math inline">1/D</span>, with
+        rare ones further out: <span class="math inline">K=56</span> in
+        the last row has a margin of <span
+        class="math inline">+9.4</span> in the logarithm where its
+        neighbors have <span class="math inline">-9.3</span> and <span
+        class="math inline">-8.0</span>. The typical width of this mixed
+        band in <span class="math inline">K</span> does not grow with
+        <span class="math inline">\Delta I</span>, so <span
+        class="math inline">K_{\min}</span> is sharp in relative terms
+        when <span class="math inline">\Delta I</span> is large. But the
+        first winning integer is not a threshold, and the band widens at
+        small <span class="math inline">\delta_*</span>, where <span
+        class="math inline">D</span> is small (<span
+        class="math inline">D\approx10^{-3}</span> at <span
+        class="math inline">g\,\Delta I=0.1</span>). <span
+        class="math inline">D</span> sets the typical width only. I have
+        no bound on how far from the crossing an exceptional integer can
+        lie, which would need control of the phase.</p>
+        <p>The interference also survives where the smooth rate has no
+        crossing at all. The <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6-2.html"
+        target="_blank" rel="noopener">second report</a> gives the
+        example <span class="math inline">g=0.03</span>, <span
+        class="math inline">\Delta I=6</span>, for which <span
+        class="math inline">g\,\Delta I=0.18</span> is above the
+        apparent limit of <span class="math inline">\gamma f</span>: the
+        connected weight wins at <span class="math inline">K=9</span>
+        and loses at <span class="math inline">K=8</span> and <span
+        class="math inline">10</span>. Over <span
+        class="math inline">1\le K\le60</span> it wins at <span
+        class="math inline">K=9,14,38,59</span> (the last case in
+        <code>fixed_g_scan.py</code>). At fixed <span
+        class="math inline">g</span> the logarithm of the envelope ratio
+        is <span class="math inline">(\gamma f-g\,\Delta I)/g</span> up
+        to prefactors. If <span class="math inline">\gamma f</span>
+        converges, this tends to a negative constant at large <span
+        class="math inline">K</span> and not to <span
+        class="math inline">-\infty</span>, so I expect such wins to
+        recur at a steady rate and not to die out. They are rare when
+        <span class="math inline">g</span> is small at fixed <span
+        class="math inline">g\,\Delta I</span>, because the deficit is
+        then of order <span class="math inline">1/g</span> and an
+        integer must land within <span class="math inline">e^{-{\rm
+        deficit}/2}</span> of a zero in phase. So a bound on <span
+        class="math inline">\gamma f</span> excludes the wormhole in the
+        smooth rate, and for almost all integers when <span
+        class="math inline">g</span> is small, but not for every <span
+        class="math inline">K</span>.</p>
+        <p>Each group of four quanta can pay for only a logarithm of
+        action. With <span class="math inline">\Delta I</span> of order
+        <span class="math inline">1/G</span> there are three cases.</p>
+        <ul>
+        <li><span class="math inline">g\sim G</span>, as in the first
+        entry. Then <span class="math inline">g\,\Delta I</span> is a
+        pure number, <span class="math inline">\delta_*</span> is of
+        order one, and <span class="math inline">K_{\min}</span> is a
+        fixed fraction of <span class="math inline">1/G</span>. There is
+        no dilute regime, and if the number <span
+        class="math inline">g\,\Delta I</span> exceeds about <span
+        class="math inline">0.14</span> the smooth rate does not favor
+        the wormhole for any <span class="math inline">K</span>, to the
+        extent that the extrapolation above holds. The exceptional
+        integers at which it still wins are then exponentially rare in
+        <span class="math inline">1/G</span>.</li>
+        <li><span class="math inline">g\sim G^p</span> with <span
+        class="math inline">p&gt;1</span>. Then <span
+        class="math inline">L\approx(p-1)\log(1/G)</span> and <span
+        class="math inline">K_{\min}</span> is below <span
+        class="math inline">\Delta I</span> by a logarithm only.</li>
+        <li><span class="math inline">g\sim e^{-c/G}</span>. Then <span
+        class="math inline">K_{\min}\approx G\,\Delta I/2c</span>, a
+        number of order one.</li>
+        </ul>
+        <p><strong>What this does to the doubts.</strong> Inside the
+        oscillator model the first two go away at large <span
+        class="math inline">\delta</span> and the third is weakened. The
+        quartic energy at the transition is a fraction <span
+        class="math inline">24\gamma_*/\omega\to0</span> of the harmonic
+        energy, so the dust is nearly free. Nearly all of it threads the
+        wormhole, so a smooth cost <span
+        class="math inline">\delta(\rho)</span> would be evaluated near
+        <span class="math inline">\rho=1</span> and a constant <span
+        class="math inline">\Delta I</span> is a fair model of the rate.
+        The weight itself is more sensitive, since a change <span
+        class="math inline">\delta&#39;(1)(1-\rho_*)</span> in the cost
+        per group is multiplied by <span class="math inline">K</span>.
+        And the phase of the disconnected saddle tends to <span
+        class="math inline">-\pi</span>, so for <span
+        class="math inline">K^2\gamma_*\ll0.09</span> the amplitude
+        <span class="math inline">B</span> at the transition is one real
+        leading-order term with sign <span
+        class="math inline">(-1)^K</span> and has no zero nearby. The
+        saddle itself is still complex, with <span
+        class="math inline">\zeta^4=-1/\gamma I</span>. What goes away
+        is the interference.</p>
+        <p><strong>The price.</strong> In the dilute regime, <span
+        class="math inline">\gamma\ll\gamma_0</span>, the statement
+        “long-lived matter lets the wormhole dominate” is true in the
+        model in the form <span
+        class="math display">K\log\frac1p&gt;\Delta I,\qquad
+        p=\left(\frac{\gamma}{\gamma_0}\right)^2 .</span> Here <span
+        class="math inline">p</span> is the leading dilute weight for
+        one group of four quanta to annihilate over the Euclidean time
+        <span class="math inline">s</span> in the dense system (it
+        depends on <span class="math inline">K</span> through <span
+        class="math inline">\gamma=gK</span>). Three qualifications
+        apply. Outside the dilute regime <span
+        class="math inline">p</span> is not a probability: it is <span
+        class="math inline">7.7</span> at the <span
+        class="math inline">\delta=1</span> transition. Inside it the
+        groups are still not independent, as the factorials in the
+        finite-<span class="math inline">K</span> formula show. And
+        “long-lived” is a figure of speech, since the model filters in
+        Euclidean time and contains no real-time decay rate.</p>
+        <p>With those qualifications, the suppression enters only
+        through a logarithm. Dominance with <span
+        class="math inline">K</span> below <span
+        class="math inline">\Delta I</span> requires <span
+        class="math inline">p&lt;e^{-\Delta I/K}</span>. For <span
+        class="math inline">\Delta I=A/G</span> this is smaller than
+        every power of <span class="math inline">G</span> when <span
+        class="math inline">\Delta I/K\gg\log(1/G)</span>, and in
+        particular for any fixed <span class="math inline">K</span>.
+        Matter whose annihilation is suppressed by a power of <span
+        class="math inline">G</span> needs <span
+        class="math inline">K</span> of order <span
+        class="math inline">\Delta I/\log(1/G)</span> or more. That is
+        dilute in the sense that <span class="math inline">K/\Delta
+        I\to0</span>, but only by a logarithm, and the quanta are not
+        few.</p>
+        <p><strong>Light or heavy quanta.</strong> Backreaction is set
+        by the total mass, here <span
+        class="math inline">M=4K\omega</span>, not by the number of
+        quanta. Within the oscillator there are two ways to make <span
+        class="math inline">\delta</span> large.</p>
+        <ul>
+        <li>Few light quanta. Backreaction is weak, but then the matter
+        cannot support the wormhole, and <span
+        class="math inline">\Delta I</span> is the cost of a geometry
+        that is not a saddle on its own. The oscillator model is
+        consistent in this regime; the gravitational question becomes
+        what holds the wormhole open.</li>
+        <li>Few heavy quanta at fixed total mass. Then <span
+        class="math inline">K=M/4\omega</span> and <span
+        class="math inline">\delta=4\omega\,\Delta I/M</span> grows with
+        the particle mass while the backreaction stays fixed. In the
+        oscillator this limit is also large <span
+        class="math inline">\omega s</span>, the other corner in which
+        leading order is accurate, and the two combine: the transition
+        is at <span class="math inline">\Delta
+        I+2Ms=2K\log(e/16I\gamma)</span>, with <span
+        class="math inline">2Ms</span> the propagation cost of the
+        shell. Since <span
+        class="math inline">\gamma_*/\omega\approx(e/4)\,e^{-4\omega
+        s-\delta/2}</span>, the coupling must be exponentially small in
+        the particle mass. A heavy particle that can annihilate will do
+        so, because annihilation saves its propagation cost.</li>
+        </ul>
+        <p>Large <span class="math inline">\omega s</span> at fixed
+        <span class="math inline">\delta</span> is not the same as large
+        <span class="math inline">\delta</span>. It makes the dust
+        weakly coupled at the transition, but the threading fraction
+        stays at its leading-order value, <span
+        class="math inline">\rho_*=0.23</span> at <span
+        class="math inline">\delta=1</span>.</p>
+        <p><strong>How far to press the analogy.</strong> Brian’s view
+        is that the toy should not be taken this seriously. To first
+        order the model adds many quanta of an oscillator with frequency
+        of order one, and that is roughly the setup of AS<span
+        class="math inline">^2</span>, a dust cloud whose microscopic
+        operator is left unspecified in detail. On that reading the
+        regime that resembles AS<span class="math inline">^2</span> is
+        the one of the main sections, with <span
+        class="math inline">K</span> of order <span
+        class="math inline">1/G</span> and <span
+        class="math inline">\delta</span> of order one, and neither
+        corner above is a statement about the gravitational
+        construction. I had first written that few heavy quanta look
+        like the thin-shell regime of AS<span
+        class="math inline">^2</span>. The report disputed that: by its
+        reading the shell there is collectively heavy but built from
+        many comparatively light insertions spread over the sphere, and
+        the large-mass limit taken there varies the mass of the shell,
+        not the mass of the constituents at fixed shell mass. That is
+        consistent with Brian’s description, and I have dropped the
+        identification.</p>
+        <h2 id="outlook">Outlook</h2>
+        <p>The model now has a semiclassical large-<span
+        class="math inline">K</span> solution with strong finite-<span
+        class="math inline">K</span> support near the crossings tested,
+        and that solution replaces the perturbative estimates of the
+        first entry. What it lacks is control of which saddles
+        contribute: an enumeration of the complex solutions, the contour
+        argument, and a test of the branch at strong coupling, where the
+        small-<span class="math inline">\delta</span> boundary and the
+        limit of <span class="math inline">\gamma f</span> are
+        decided.</p>
+        <p>The natural next step within the model is to let the action
+        cost depend on the threading fraction: weight each Fock sector
+        of <span class="math inline">|\psi\rangle</span> by <span
+        class="math inline">e^{-K\delta(n/4K)}</span> and ask how the
+        transition depends on the shape of <span
+        class="math inline">\delta(\rho)</span>. With <span
+        class="math inline">P_n</span> the Fock distribution of the
+        normalized state, the connected candidate then wins when <span
+        class="math display">\sum_{n\ \rm
+        even}P_n\,e^{-K\delta(n/4K)}&gt;P_0 ,</span> which the exact
+        engine can evaluate directly, since it already produces <span
+        class="math inline">P_n</span>. The definition has to say how
+        <span class="math inline">n=0</span> and <span
+        class="math inline">n&gt;4K</span> are treated, because the
+        quartic interaction populates both. The new weighting also moves
+        the dominant occupation, so the cost cannot simply be evaluated
+        at the <span class="math inline">\rho_*</span> found here. The
+        saddle formulation should extend to this case. A second step is
+        the bulk version of the same statement: with <span
+        class="math inline">O(1/G)</span> quanta and an <span
+        class="math inline">O(G)</span> quartic coupling, the matter
+        sector is a classical nonlinear field problem, and the
+        self-annihilation amplitude should be sought as a complex
+        classical solution, not as a count of Feynman vertices.</p>
+        <p>A more realistic model is the larger goal, with the hoped-for
+        headline that long-lived neutral matter lets the wormhole
+        dominate. This entry suggests what it should contain. The
+        quantity to compute is <span class="math inline">P_0</span>, the
+        probability that the state prepared by the Euclidean evolution
+        contains no matter, to be compared with <span
+        class="math inline">e^{-\Delta I}</span>. The matter needs an
+        annihilation channel whose strength can be dialed independently
+        of <span class="math inline">G</span>, for instance through an
+        approximate conservation law, because the suppression enters
+        only logarithmically. And the cost <span
+        class="math inline">\Delta I</span> should come from a geometry
+        that the matter itself supports, as in AS<span
+        class="math inline">^2</span>, where the dust is many quanta of
+        order-one frequency. In the oscillator that is the regime of
+        <span class="math inline">\delta</span> of order one, where the
+        matter is strongly self-interacting at the transition and only
+        part of it threads the wormhole. The dilute corner is where the
+        oscillator is simplest, but it is not that setup, so a more
+        realistic model has to face the doubts of the earlier section
+        directly.</p>
+        <p>Agent note: Claude (Fable 5) carried out
+        <code>calculation-1</code> and <code>calculation-2</code> and
+        drafted this entry on November 9, 2026, at Brian’s request to
+        re-examine the first entry. The section on the dilute limit, the
+        first-order formulas for the connected saddle, and the scripts
+        <code>calculation-2/large_delta.py</code> and
+        <code>calculation-1/large_delta_check.py</code> were added the
+        same day in response to Brian’s question about large <span
+        class="math inline">\delta</span>. The first entry, its
+        calculations and its reports were left unchanged.</p>
+        <p>Agent note: Claude (Fable 5.2) revised this entry on December
+        18, 2026, in response to the <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6.html"
+        target="_blank" rel="noopener">GPT-6 report</a>. The changes
+        are: the statements about which saddles are followed and the
+        range in which they are tested; the closed form for the
+        first-order disconnected rate and the remark on the order of
+        limits; the third crossover estimate; the paragraphs on strong
+        coupling and on integer <span class="math inline">K</span>; and
+        the wording of the dilute limit, including the treatment of
+        <span class="math inline">P_0</span> and <span
+        class="math inline">p</span>. The scripts
+        <code>calculation-2/strong_coupling.py</code>,
+        <code>calculation-1/fixed_g_scan.py</code> and
+        <code>calculation-1/midpoint_check.py</code> are new, and
+        <code>calculation-2/large_delta.py</code> gained the closed-form
+        coefficient. Brian’s introduction above “Fable’s story” is his
+        own. The paragraph on how far to press the analogy records
+        Brian’s reading of AS<span class="math inline">^2</span>, given
+        after the revision. A further round of edits the same day
+        followed the <a
+        href="c-vs-d-2/reports/report-2026-12-18-codex-gpt6-2.html"
+        target="_blank" rel="noopener">second GPT-6 report</a>: the
+        claims drawn from the limit of <span class="math inline">\gamma
+        f</span> are restricted to the smooth rate, with the report’s
+        example added to <code>calculation-1/fixed_g_scan.py</code>, and
+        the statement about which crossover definitions use saddle input
+        is corrected.</p>
+      </div>
+      <div class="post-footer">
+        <a href="../journal.html" class="btn btn-outline">← All posts</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-name">Brian Swingle</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../journal.html">Journal</a>
+        <a href="../papers.html">Papers</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  </script>
+
+</body>
+</html>

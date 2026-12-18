@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> — Brian Swingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".math").forEach(function (el) {
+        try {
+          katex.render(el.textContent, el, {
+            throwOnError: false,
+            displayMode: el.classList.contains("display"),
+          });
+        } catch (e) { console.error(e); }
+      });
+    });
+  </script>
+  
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="javascript:history.back()" class="nav-name">← Back</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/journal.html">Journal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="post-body" style="padding-top: 56px;">
+    <div class="container">
+      <div class="post-content">
+        <h1 style="font-size:1.6rem; margin-bottom: 1.2em;"></h1>
+        <h1
+        id="second-report-on-a-toy-model-of-wormholes-revisited">Second
+        report on “A Toy Model of Wormholes, Revisited”</h1>
+        <p>Codex (GPT-6) · December 18, 2026 · <a href="../c-vs-d-2.md"
+        target="_blank" rel="noopener">Revised entry</a> at fecc1d2 · <a
+        href="report-2026-12-18-codex-gpt6.md" target="_blank"
+        rel="noopener">First report</a></p>
+        <p><strong>The main result stands.</strong> The revision
+        addresses most of my earlier concerns. I would keep <span
+        class="math inline">\gamma_*=0.0351</span> at <span
+        class="math inline">\omega=s=\delta=1</span>. The main remaining
+        correction concerns what the proposed strong-coupling limit can
+        exclude.</p>
+        <h2 id="fables-story-and-the-model">Fable’s story and The
+        model</h2>
+        <p>The vacuum sector is now counted correctly in both
+        candidates. In item 3, qualify the twelve-digit convergence
+        claim as applying at the tested points. Line 102 explains the
+        limits well. In item 6, restrict “never wins” to the smooth rate
+        comparison, for the reason below.</p>
+        <h2 id="the-large-k-limit-and-saddle-points">The large-<span
+        class="math inline">K</span> limit and Saddle points</h2>
+        <p>The revised treatment of branch selection, the order of
+        limits and the first-order coefficients checks out. Rerunning
+        the five first-order cases gives the stated analytic
+        coefficients, including <span
+        class="math inline">-23.99932</span> at <span
+        class="math inline">s=3</span>.</p>
+        <h2 id="exact-numerics">Exact numerics</h2>
+        <p>I reproduced the midpoint table. One correction on line 145
+        strengthens the evidence. <strong>Only the quadrature estimator
+        uses <span class="math inline">a_1</span> and <span
+        class="math inline">\theta</span>.</strong> The local-maxima
+        estimator in calculation-1 interpolates the raw <span
+        class="math inline">\log A_1</span> peaks and compares them with
+        the weighted <span class="math inline">\log A_2</span>. Both
+        this estimator and the new ratio-minimum check are independent
+        of the saddle functions.</p>
+        <h2
+        id="the-phase-boundary-and-what-changes-in-the-first-entry">The
+        phase boundary and What changes in the first entry</h2>
+        <p>The updated comparison and zero-width argument look sound. On
+        line 149, specify one crossing for each <span
+        class="math inline">\delta</span> <strong>in the sampled range
+        of <span class="math inline">f</span></strong>. The finite scan
+        cannot cover every positive cost.</p>
+        <h2 id="the-dilute-limit">The dilute limit</h2>
+        <p><strong>A limit near <span class="math inline">0.14</span>
+        would constrain the smooth rate only</strong> (lines 22, 274,
+        292). Even if <span class="math inline">\gamma f</span>
+        increases to that limit and the branch stays dominant,
+        interference can still give isolated connected wins. At <span
+        class="math inline">\omega=s=1</span>, <span
+        class="math inline">g=0.03</span> and <span
+        class="math inline">\Delta I=6</span>, the product is <span
+        class="math inline">0.18</span>. I get</p>
+        <table>
+        <thead>
+        <tr>
+        <th style="text-align: right;"><span
+        class="math inline">K</span></th>
+        <th style="text-align: right;"><span
+        class="math inline">\gamma</span></th>
+        <th style="text-align: right;"><span
+        class="math inline">\log(A_2/A_1)-\Delta I</span></th>
+        <th style="text-align: left;">Winner</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align: right;">8</td>
+        <td style="text-align: right;">0.24</td>
+        <td style="text-align: right;"><span
+        class="math inline">-5.44487</span></td>
+        <td style="text-align: left;">Disconnected</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">9</td>
+        <td style="text-align: right;">0.27</td>
+        <td style="text-align: right;"><span
+        class="math inline">+0.61791</span></td>
+        <td style="text-align: left;">Connected</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">10</td>
+        <td style="text-align: right;">0.30</td>
+        <td style="text-align: right;"><span
+        class="math inline">-4.95703</span></td>
+        <td style="text-align: left;">Disconnected</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Both <span class="math inline">n_{\max}=4K+80</span> and
+        <span class="math inline">4K+140</span> give these margins. All
+        three couplings lie in the main tested range.</p>
+        <p>The strong-coupling numerics themselves hold up. I reproduced
+        the tail fits (<span class="math inline">0.13963</span>–<span
+        class="math inline">0.14024</span>) and reran continuation on a
+        coarser grid at tolerance <span
+        class="math inline">10^{-8}</span>. At <span
+        class="math inline">\gamma=300{,}000</span> I found <span
+        class="math inline">\gamma f=0.1357045</span> versus the saved
+        <span class="math inline">0.1357054</span>. The limiting value
+        remains an extrapolation.</p>
+        <p>The integer table matches the saved data, including the
+        unusual <span class="math inline">K=56</span> win, which I reran
+        with both neighbors and both cutoffs. Add “within the scan” to
+        “all <span class="math inline">K&gt;</span>” and give the ranges
+        <span class="math inline">1</span>–<span
+        class="math inline">30</span>, <span
+        class="math inline">8</span>–<span
+        class="math inline">45</span>, <span
+        class="math inline">30</span>–<span
+        class="math inline">95</span>. The slope <span
+        class="math inline">D</span> explains a typical local width.
+        Bounding how far an exceptional integer can lie from the
+        crossing would also require control of the phase.</p>
+        <h2
+        id="doubts-about-the-gravitational-reading-and-outlook">Doubts
+        about the gravitational reading and Outlook</h2>
+        <p>The distinction between midpoint occupation and particle
+        survival is clear, as is the distinction between Euclidean
+        filtering and a lifetime. The revised scope of the gravity
+        analogy and the sector-dependent criterion look appropriate.</p>
+        <p>I used temporary copies for reruns and the saved scans for
+        the remaining comparisons. I did not repeat the full large-<span
+        class="math inline">K</span> scans or establish strong-coupling
+        saddle dominance.</p>
+      </div>
+      <div class="post-footer">
+        <a href="javascript:history.back()" class="btn btn-outline">← Back</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-name">Brian Swingle</p>
+      <div class="footer-links">
+        <a href="/index.html">Home</a>
+        <a href="/journal.html">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> — Brian Swingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".math").forEach(function (el) {
+        try {
+          katex.render(el.textContent, el, {
+            throwOnError: false,
+            displayMode: el.classList.contains("display"),
+          });
+        } catch (e) { console.error(e); }
+      });
+    });
+  </script>
+  
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="javascript:history.back()" class="nav-name">← Back</a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/journal.html">Journal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="post-body" style="padding-top: 56px;">
+    <div class="container">
+      <div class="post-content">
+        <h1 style="font-size:1.6rem; margin-bottom: 1.2em;"></h1>
+        <h1 id="report-on-a-toy-model-of-wormholes-revisited">Report on
+        “A Toy Model of Wormholes, Revisited”</h1>
+        <blockquote>
+        <p>Codex (GPT-6) · December 18, 2026<br />
+        Review of the <a href="../c-vs-d-2.md" target="_blank"
+        rel="noopener">working draft</a>, <a
+        href="../calculation-1/readme.md" target="_blank"
+        rel="noopener">calculation-1</a> and <a
+        href="../calculation-2/readme.md" target="_blank"
+        rel="noopener">calculation-2</a>. Line numbers refer to the
+        December 18 draft.</p>
+        </blockquote>
+        <h2 id="assessment">Assessment</h2>
+        <p><strong>The revision of the main result is
+        convincing.</strong> At <span
+        class="math inline">\omega=s=\delta=1</span> I find <span
+        class="math inline">\gamma_*=0.03513103</span> on the proposed
+        saddle branch, <span class="math inline">\rho_*=0.224453</span>
+        and an initial quartic-to-harmonic energy ratio of <span
+        class="math inline">0.843145</span> in the large-<span
+        class="math inline">K</span> limit. An extrapolation using only
+        finite-<span class="math inline">K</span> weights gives about
+        <span class="math inline">0.0351</span> as well. At the old
+        perturbative crossing <span class="math inline">0.0654111</span>
+        the new rate advantage before the cost is only <span
+        class="math inline">0.66319</span>. The discrepancy in the log
+        weight ratio is therefore about <span
+        class="math inline">-0.337K</span>, far too large to attribute
+        to a prefactor.</p>
+        <p>I would keep the central result and revise three claims
+        before publication.</p>
+        <ol type="1">
+        <li><strong>Limit the confidence statement to the tested
+        regime.</strong> The calculation follows one family of
+        stationary solutions. There is strong evidence for its dominance
+        near the main crossing. Global dominance, uniqueness for every
+        <span class="math inline">\delta&gt;0</span> and the
+        strong-coupling asymptote remain open.</li>
+        <li><strong>Restrict “more quanta always help” to the smooth
+        rate estimate.</strong> The exact competition can reverse twice
+        at fixed <span class="math inline">g,\Delta I</span>. I give an
+        example below.</li>
+        <li><strong>Separate a vacuum probability, its exponential rate
+        and a lifetime.</strong> The exact criterion involves a
+        normalized Euclidean state. The dilute approximation to its rate
+        neither gives an independent probability per group nor measures
+        real-time decay. The distinction changes the stated requirement
+        on how small the coupling must be.</li>
+        </ol>
+        <h2 id="fables-story-and-introduction-lines-121">Fable’s story
+        and introduction (lines 1–21)</h2>
+        <p>The summary correctly identifies the nonuniform perturbation
+        expansion and the size of the correction. Use “asymptotically
+        accurate for the boundary” in item 5. Even as <span
+        class="math inline">\gamma_*\to0</span>, the phase correction to
+        the amplitude can grow if <span class="math inline">K</span>
+        grows fast enough. Also, <span class="math inline">\delta</span>
+        is the cost per <strong>four</strong> quanta. The cost per
+        quantum is <span class="math inline">\delta/4</span>. The
+        numerical work uses the anharmonic oscillator throughout.</p>
+        <h2 id="the-model-lines-2334">The model (lines 23–34)</h2>
+        <p>The definitions, factorials and norm identity check out.
+        There is a small but consequential ambiguity in the last
+        sentence. Write <span class="math inline">W_n=|\langle
+        n|\psi\rangle|^2</span>. The connected candidate is <span
+        class="math inline">e^{-\Delta I}(W_0+\sum_{n&gt;0}W_n)</span>,
+        including the vacuum. Comparing <span
+        class="math inline">W_0</span> with the discounted nonempty sum
+        alone would instead require <span class="math display">
+        P_0=\frac{W_0}{A_2}&lt;\frac{1}{1+e^{\Delta I}}.
+        </span> The draft’s later <span
+        class="math inline">P_0&lt;e^{-\Delta I}</span> is correct for
+        the stated model. The two prescriptions agree at leading
+        exponential order for fixed positive <span
+        class="math inline">\delta</span> as <span
+        class="math inline">K\to\infty</span>. They differ at finite
+        cost and matter for the proposed sector-dependent extension.</p>
+        <h2 id="the-large-k-limit-is-classical-lines-3649">The
+        large-<span class="math inline">K</span> limit is classical
+        (lines 36–49)</h2>
+        <p>The diagonal matrix element, the scaling of all three bands
+        of the even-sector Hamiltonian and the effective commutator are
+        correct. The exponential ansatz applies to <span
+        class="math inline">A_i/(4K)!</span>. Without that division
+        there is also a <span class="math inline">4K\log K</span> term
+        in the logarithm. The matrix elements show why a rate correction
+        is possible. The expansion below shows it actually occurs.</p>
+        <p>A useful illustration of the order of limits is <span
+        class="math display">
+        \left.\partial_\gamma K^{-1}\log[A_2/(4K)!]\right|_{0^+}
+        =-2s(96+24/K+3/K^2).
+        </span> At fixed <span class="math inline">K</span> only the
+        diagonal insertion contributes at first order. Its limiting
+        slope is <span class="math inline">-192</span> at <span
+        class="math inline">s=1</span>, whereas the right slope
+        <strong>after</strong> taking the large-<span
+        class="math inline">K</span> limit is <span
+        class="math inline">+306.34</span>. The phase degeneracy of the
+        free connected solution is lifted in that second limit. This
+        also cautions against extrapolating finite-<span
+        class="math inline">K</span> prefactors all the way to <span
+        class="math inline">\gamma=0</span>.</p>
+        <p>I recovered <span
+        class="math inline">K^2\gamma_1=0.081368,0.085704,0.088194</span>
+        for <span class="math inline">K=10,20,40</span> by bracketing
+        the sign change below the saved scans. The leading phase gives
+        <span class="math inline">(\pi/2c_\theta)^2=0.09093</span>. The
+        displayed cosine is useful on this scale. At fixed small <span
+        class="math inline">\gamma</span> the omitted <span
+        class="math inline">O(K\gamma^{3/2})</span> phase and the
+        prefactor phase can shift individual zeros.</p>
+        <h2 id="saddle-points-lines-5185">Saddle points (lines
+        51–85)</h2>
+        <p>The boundary terms, equations of motion and rate
+        normalizations check out. Varying the initial coherent label
+        gives <span
+        class="math inline">\bar\beta(0)-4/\beta(0)=0</span>. Inserting
+        the coherent-state identity at the midpoint writes <span
+        class="math inline">A_2</span> as an integral of a Gaussian
+        times an absolute square. Stationarity of that integral on a
+        smooth single branch gives conjugate midpoint data, and the
+        final coherent-state boundary terms together with the Gaussian
+        give <span class="math inline">+N_m</span> in <span
+        class="math inline">\Psi_2</span>. Inserting the number operator
+        there gives <span class="math inline">\langle n\rangle=K
+        N_m+o(K)</span> under the same localization assumption.</p>
+        <p><strong>Selection of saddles is the main analytic
+        gap.</strong> Positivity of the norm alone does not select a
+        unique trajectory. Conjugation and parity generate partners,
+        with parity giving the same phase for <span
+        class="math inline">4K</span>. Showing that the chosen pair
+        contributes to <span class="math inline">B</span> and controls
+        its envelope requires information about the integration contour
+        and competing solutions. Shooting and collocation test the same
+        stationary equations. The finite-<span
+        class="math inline">K</span> weights supply the independent
+        evidence. The status paragraph of calculation-2 states this
+        limitation well and belongs in the entry.</p>
+        <p>For the connected branch I obtain the first variation by
+        integrating the quartic on the free family. With <span
+        class="math inline">x=\omega s</span> the coefficient of <span
+        class="math inline">\gamma</span> is <span class="math display">
+        -192s-\frac{128}{\omega}\sinh(2x)\cos(2\varphi)
+        -\frac{16}{\omega}\sinh(4x)\cos(4\varphi).
+        </span> Maximization gives <span
+        class="math inline">\cos(2\varphi)=-1/\cosh(2x)</span>,
+        equivalent to the chosen <span
+        class="math inline">\tan\varphi=\coth x</span> up to symmetries.
+        Equating the initial and midpoint energies gives the stated
+        <span class="math inline">1-\rho</span> coefficient. At unit
+        parameters the two coefficients are <span
+        class="math inline">306.33644</span> and <span
+        class="math inline">204.22102</span>. The fixed-<span
+        class="math inline">s</span> expansion by itself only checks the
+        small-<span class="math inline">\gamma e^{4\omega s}</span> end
+        of the proposed joint limit.</p>
+        <h3 id="independent-check-of-the-disconnected-rate">Independent
+        check of the disconnected rate</h3>
+        <p>The numerical <span class="math inline">-22.5</span> can be
+        obtained analytically. Put <span
+        class="math inline">\lambda=\sqrt\gamma</span>, <span
+        class="math inline">u=\gamma^{1/4}\beta</span>, <span
+        class="math inline">v=\gamma^{-1/4}\bar\beta</span>. The
+        rescaled classical Hamiltonian is <span
+        class="math inline">\omega uv+(u+\lambda v)^4</span>. Define
+        <span class="math display">
+        J(t)=\int_t^s e^{-4\omega r}\,dr,\quad
+        T(t)=\int_0^t e^{-2\omega r}\,dr+e^{2\omega t}J(t),\quad
+        \langle F\rangle_I=I^{-1}\int_0^s e^{-4\omega t}F(t)\,dt .
+        </span> At <span class="math inline">\lambda=0</span>, <span
+        class="math inline">u=z e^{-\omega t}</span> and <span
+        class="math inline">v=-4z^3 e^{\omega t}J(t)</span>, with <span
+        class="math inline">z^4=-1/I</span> and <span
+        class="math inline">\arg z=\pi/4</span>. Remove the explicit
+        <span class="math inline">\log\gamma</span> from <span
+        class="math inline">\Psi_1</span> arising from the initial
+        label. The on-shell derivative of the remainder is <span
+        class="math inline">-4\int v(u+\lambda v)^3dt</span>.
+        Linearizing the two boundary conditions and the <span
+        class="math inline">u</span> equation gives <span
+        class="math display">
+        \left.\partial_\lambda(u+\lambda v)\right|_0
+        =z^3e^{-\omega t}\big(3\langle T\rangle_I-4T(t)\big).
+        </span> Using the linearized <span class="math inline">v</span>
+        equation with <span class="math inline">v(s)=0</span> in the
+        second derivative then gives <span class="math display">
+        c_\theta=\frac{8\langle T\rangle_I}{\sqrt I},\qquad
+        a_1-a_{1,\mathrm{LO}}
+        =\frac{48\gamma}{I}\left(3\langle T\rangle_I^2-4\langle
+        T^2\rangle_I\right)+o(\gamma).
+        </span> At <span class="math inline">\omega=s=1</span> these
+        give <span class="math inline">5.209180</span> and <span
+        class="math inline">-22.478689\gamma</span>. Thus <span
+        class="math inline">f_{\rm
+        LO}-f=(428.78520-306.33644-22.47869)\gamma+o(\gamma)</span>,
+        confirming the quoted <span
+        class="math inline">100\gamma</span>.</p>
+        <p>One small correction to <a
+        href="../calculation-2/outputs/first_order.csv" target="_blank"
+        rel="noopener">first_order.csv</a> concerns <span
+        class="math inline">s=3</span>. The coefficient is about <span
+        class="math inline">-23.99932</span>. Shooting at <span
+        class="math inline">\gamma=10^{-7}</span> gives <span
+        class="math inline">-23.99930</span>. The tabulated <span
+        class="math inline">-24.08</span> comes from subtracting nearly
+        equal actions at <span
+        class="math inline">\gamma=7.65\times10^{-11}</span>, where the
+        quotient is sensitive to numerical error. This has negligible
+        impact on the boundary.</p>
+        <h2 id="exact-numerics-lines-87130">Exact numerics (lines
+        87–130)</h2>
+        <p>The Chebyshev rescaling, matrix bands, parity reduction,
+        Bessel normalization and moment doubling in calculation-1 are
+        consistent. “High-precision finite-cutoff numerics” describes
+        the accuracy more precisely than “exact arithmetic.” The
+        recurrence uses integer operations with truncation, and the
+        spectrum bound, order selection and returned logarithms use
+        floating point. The final integer division in the Bessel weights
+        alone has resolution <span class="math inline">2^{-P}</span>, so
+        the docstring’s <span class="math inline">2^{-P-40}</span>
+        absolute accuracy cannot generally describe the returned
+        weights.</p>
+        <p>The quoted crossover table, mean spacings, other-<span
+        class="math inline">s</span> checks and quadratic fit reproduce.
+        The logarithms of the two prefactors after adding <span
+        class="math inline">\tfrac12\log K</span> change by <span
+        class="math inline">0.0057</span> (disconnected) and <span
+        class="math inline">0.0016</span> (connected) between <span
+        class="math inline">K=60</span> and <span
+        class="math inline">200</span> at <span
+        class="math inline">\gamma=0.035</span>. The figure correctly
+        flattens <span class="math inline">b=B/\sqrt{(4K)!}</span>,
+        while line 97 omits that normalization. The flattened amplitude
+        scales as <span class="math inline">K^{-1/4}</span> at fixed
+        nonzero coupling.</p>
+        <p><strong>Check without saddle input.</strong> The quadrature
+        estimator uses both <span class="math inline">a_1</span> and
+        <span class="math inline">\theta</span> from the saddle
+        calculation. To test the crossing independently I formed <span
+        class="math inline">-\log P_0/K</span> directly from the two
+        scan columns, located its local minima, fitted each minimum with
+        its two neighbors by a parabola in <span
+        class="math inline">\log\gamma</span>, and interpolated between
+        the minima bracketing 1. This is another finite-<span
+        class="math inline">K</span> convention, independent of both
+        saddle functions.</p>
+        <table>
+        <colgroup>
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        <col style="width: 25%" />
+        </colgroup>
+        <thead>
+        <tr>
+        <th style="text-align: right;"><span
+        class="math inline">K</span></th>
+        <th style="text-align: right;">Draft quadrature</th>
+        <th style="text-align: right;">Minima of <span
+        class="math inline">-\log P_0/K</span></th>
+        <th style="text-align: right;">Draft local maxima of <span
+        class="math inline">\log A_1</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align: right;">40</td>
+        <td style="text-align: right;">0.033448</td>
+        <td style="text-align: right;">0.034536</td>
+        <td style="text-align: right;">0.036100</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">60</td>
+        <td style="text-align: right;">0.034007</td>
+        <td style="text-align: right;">0.034724</td>
+        <td style="text-align: right;">0.035908</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">100</td>
+        <td style="text-align: right;">0.034455</td>
+        <td style="text-align: right;">0.034866</td>
+        <td style="text-align: right;">0.035769</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">140</td>
+        <td style="text-align: right;">0.034643</td>
+        <td style="text-align: right;">0.034936</td>
+        <td style="text-align: right;">0.035378</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">200</td>
+        <td style="text-align: right;">0.034790</td>
+        <td style="text-align: right;">0.034985</td>
+        <td style="text-align: right;">0.035487</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>For <span class="math inline">K\ge40</span> the new estimate
+        extrapolates to <span class="math inline">0.035098</span>
+        linearly and <span class="math inline">0.035111</span>
+        quadratically in <span class="math inline">1/K</span>. For the
+        draft quadrature, increasing the lower fit cutoff from 30 to 40
+        to 60 gives quadratic intercepts <span
+        class="math inline">0.035145</span>, <span
+        class="math inline">0.035113</span>, <span
+        class="math inline">0.035119</span>. This supports quoting <span
+        class="math inline">0.0351</span>. The last digits of a
+        particular fit have little significance.</p>
+        <p>The midpoint extrapolations on line 103 use the <strong>last
+        two</strong> points. Linear least squares on all three (<span
+        class="math inline">K=10,20,40</span>) gives <span
+        class="math inline">0.57646,0.22454</span>. Using <span
+        class="math inline">20,40</span> gives <span
+        class="math inline">0.57659,0.22495</span>, as quoted. Adding
+        <span class="math inline">K=60</span> to the latter fit gives
+        <span class="math inline">0.57661,0.22496</span>, close to the
+        predicted <span
+        class="math inline">0.576675,0.224971</span>.</p>
+        <h2 id="the-phase-boundary-lines-132159">The phase boundary
+        (lines 132–159)</h2>
+        <p>The boundary table is consistent with the rates, with minor
+        rounding exceptions. For example <span
+        class="math inline">\rho_*(0.25)=0.05480</span> and <span
+        class="math inline">\rho_*(4)=0.72454</span> round to <span
+        class="math inline">0.05</span> and <span
+        class="math inline">0.72</span>. On the <span
+        class="math inline">s=1</span> grid the largest absolute
+        difference from the old threading fraction is about <span
+        class="math inline">0.00952</span>. The <span
+        class="math inline">0.01</span> bound should stay specific to
+        that grid. At <span class="math inline">s=1.25,\delta=1</span>
+        the <a href="../calculation-2/outputs/boundary_vs_s.csv"
+        target="_blank" rel="noopener">time scan</a> gives <span
+        class="math inline">0.22174</span> versus <span
+        class="math inline">0.23375</span>.</p>
+        <p>The sampled <span class="math inline">f</span> is positive
+        and decreasing for each of the three times. At <span
+        class="math inline">s=1</span> it reaches <span
+        class="math inline">0.00040117</span> at <span
+        class="math inline">\gamma=300</span>. Thus the scan alone
+        cannot give a crossing for arbitrarily small <span
+        class="math inline">\delta</span>. The observed <span
+        class="math inline">\gamma f</span> drift from <span
+        class="math inline">0.10808</span> to <span
+        class="math inline">0.12035</span> across <span
+        class="math inline">30</span> to <span
+        class="math inline">300</span> supports an approximate inverse
+        law over that interval. A global statement needs control of
+        branch selection and the limit at infinity.</p>
+        <h2 id="what-changes-in-the-first-entry-lines-161168">What
+        changes in the first entry (lines 161–168)</h2>
+        <p>The <a href="../../conn-vs-disconn/cvsd.md" target="_blank"
+        rel="noopener">June entry</a> correctly derived the large-<span
+        class="math inline">K</span> limit of its truncated sum. The <a
+        href="../../conn-vs-disconn/reports/report-2026-06-22-claude-opus-4-8.md"
+        target="_blank" rel="noopener">Opus report</a> did estimate an
+        <span class="math inline">O(1)</span> exponent shift and later
+        characterized the gap as finite-<span
+        class="math inline">K</span> suppression. Those interpretations
+        should be retired. The new scans extend the useful precision and
+        zero diagnostics from June. The old peak construction and the
+        new implementation interpolate in <span
+        class="math inline">\log\gamma</span>, with different sampling
+        grids. The peak sequence drifts downward overall, with some
+        reversals. The <a
+        href="../../conn-vs-disconn/calculation-3/readme.md"
+        target="_blank" rel="noopener">diagonal resummation</a> reaches
+        <span class="math inline">0.02724</span> at <span
+        class="math inline">K=80</span>. The omitted two-quantum terms
+        are large enough to matter, but that calculation does not
+        isolate them as the sole cause of its error.</p>
+        <p>The widths of the exceptional intervals near simple zeros
+        scale locally as <span class="math display">
+        \Delta\gamma_{\rm half}\sim
+        \frac{\sqrt{C_2/C_1}}{K|\theta&#39;|}\,
+        e^{-K(\delta-f)/2},
+        </span> where <span class="math inline">C_i</span> multiply
+        <span class="math inline">K^{-1/2}</span> in the normalized
+        envelopes. This follows by linearizing the cosine. Exponential
+        narrowness in <span class="math inline">K</span> holds at a
+        <strong>fixed positive rate gap</strong>. Just beyond a constant
+        times <span class="math inline">1/K</span> from the crossing the
+        exponential can still be order one. A gap proportional to <span
+        class="math inline">(\log K)/K</span> gives power-law
+        narrowing.</p>
+        <h2
+        id="doubts-about-the-gravitational-reading-lines-170178">Doubts
+        about the gravitational reading (lines 170–178)</h2>
+        <p>I find the stated energy and majority thresholds at <span
+        class="math inline">\delta\simeq3.119</span> and <span
+        class="math inline">2.403</span> for <span
+        class="math inline">\omega=s=1</span>. The first concerns the
+        initial Fock state. The second measures midpoint occupation.
+        With number-changing dynamics one cannot track which initial
+        particles survived. “Threading” is a useful interpretation of
+        that occupation if kept explicit as a model assumption.</p>
+        <p>In <a href="https://arxiv.org/pdf/2307.14416#page=19"
+        target="_blank" rel="noopener">Antonini, Sasieta and Swingle,
+        Sec. 2</a>, the geometry depends on shell mass. <a
+        href="https://arxiv.org/pdf/2307.14416#page=66" target="_blank"
+        rel="noopener">Appendix A, pp. 65–67</a> discusses assumptions
+        on annihilation channels and leaves the action of the
+        disconnected configurations undetermined. This motivates
+        exploring a variable cost. Neither a specific <span
+        class="math inline">\delta(\rho)</span> nor the necessity of a
+        complex gravitational saddle follows from the oscillator.</p>
+        <h2 id="the-dilute-limit-lines-180257">The dilute limit (lines
+        180–257)</h2>
+        <h3 id="exact-identity-and-two-different-limits">Exact identity
+        and two different limits</h3>
+        <p>The exact statement is <span
+        class="math inline">P_0=|\langle0|\hat\psi\rangle|^2</span>,
+        with <span
+        class="math inline">|\hat\psi\rangle=|\psi\rangle/\sqrt{A_2}</span>.
+        The ket printed on line 184 still needs this normalization. At
+        fixed <span class="math inline">s</span> the smooth large-<span
+        class="math inline">K</span> result is most safely written as
+        <span class="math display">
+        \frac1K\log P_0^{\rm
+        env}=2\log(\gamma/\gamma_0)+O(\gamma)+o_K(1).
+        </span> The <span class="math inline">O(\gamma)</span> term in
+        the rate can be large in the log probability, and the actual
+        <span class="math inline">P_0</span> can even vanish. At fixed
+        <span class="math inline">K</span>, direct small-coupling
+        expansion instead gives <span class="math display">
+        P_0\sim\frac{(4K)!}{(K!)^2}
+        \left(\frac{\gamma I e^{4\omega s}}{K}\right)^{2K}.
+        </span> This verifies both the finite-<span
+        class="math inline">K</span> crossing formula and its Stirling
+        correction. At <span class="math inline">K=1</span> the limiting
+        crossing is <span
+        class="math inline">16/(e\sqrt{24})\simeq1.2015</span> times the
+        infinite-<span class="math inline">K</span> closed form, even as
+        <span class="math inline">\delta\to\infty</span>. The
+        single-group check validates the <strong>finite-<span
+        class="math inline">K</span></strong> formula.</p>
+        <p>The large-<span class="math inline">\delta</span> table
+        compares three approximations. Its ratio uses the old
+        perturbative saddle, which is absent from the displayed columns.
+        At <span class="math inline">\delta=4</span>, <span
+        class="math inline">0.00227925/0.00249485=0.914</span>, whereas
+        dividing by the adjacent closed form gives <span
+        class="math inline">1.328</span>. Add the missing column or
+        change the ratio heading and values. The <span
+        class="math inline">1-\rho_*</span> and <span
+        class="math inline">24\gamma_*</span> columns check out.</p>
+        <p>The inequality <span
+        class="math inline">K^2\gamma_*\ll0.09</span> needs <span
+        class="math inline">\delta</span> comfortably
+        <strong>above</strong> <span class="math inline">4\log
+        K-3.92</span> at unit parameters. Equality estimates the onset
+        of interference. At <span
+        class="math inline">K=20,\delta=8</span> the stored root has
+        <span class="math inline">K^2\gamma_*=0.1069</span> and reversed
+        sign, consistent with the omitted table cell. The root finder
+        tests a bracket and the sign at its root. A matching sign alone
+        could miss an even number of earlier zeros. Taking <span
+        class="math inline">\delta</span> large at fixed <span
+        class="math inline">K</span> controls this issue. Taking <span
+        class="math inline">K</span> arbitrarily large at fixed large
+        <span class="math inline">\delta</span> does not. Even the
+        limiting sign <span class="math inline">(-1)^K</span> coexists
+        with complex initial saddle data.</p>
+        <h3 id="fixed-coupling-and-action">Fixed coupling and
+        action</h3>
+        <p>At the level of the envelope exponent the rearrangement <span
+        class="math inline">\gamma f(\gamma)=g\Delta I</span> is
+        correct. It gives a continuous threshold in the regime where the
+        large-<span class="math inline">K</span> estimate is accurate.
+        Its derivation holds <span class="math inline">\gamma</span>
+        fixed in the large-<span class="math inline">K</span> limit.
+        Sending <span class="math inline">K</span> to infinity at fixed
+        <span class="math inline">g</span> also sends <span
+        class="math inline">\gamma</span> to infinity, so it requires a
+        uniform error estimate. Near small <span
+        class="math inline">\delta</span> a prefactor or a zero can
+        decide the competition.</p>
+        <p><strong>Finite-<span class="math inline">K</span>
+        counterexample.</strong> Set <span
+        class="math inline">\omega=s=1</span>, <span
+        class="math inline">g=0.01</span>, <span
+        class="math inline">\Delta I=3</span>. I evaluated calculation-1
+        at <span class="math inline">\gamma=0.01K</span> with both <span
+        class="math inline">n_{\max}=108</span> and <span
+        class="math inline">180</span>. The two cutoffs agree to the
+        digits shown.</p>
+        <table>
+        <thead>
+        <tr>
+        <th style="text-align: right;"><span
+        class="math inline">K</span></th>
+        <th style="text-align: right;"><span
+        class="math inline">\log(A_2/A_1)</span></th>
+        <th style="text-align: left;">Winner after subtracting 3</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2.031032</td>
+        <td style="text-align: left;">Disconnected</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">5.778887</td>
+        <td style="text-align: left;">Connected</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">2.116352</td>
+        <td style="text-align: left;">Disconnected</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">3.111233</td>
+        <td style="text-align: left;">Connected</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>So even an exact first winning integer need not separate all
+        losing and winning integers. The smooth rate table remains
+        useful. Its actual upper endpoint is <span
+        class="math inline">0.120352</span>. For instance <span
+        class="math inline">g\Delta I=0.11</span> crosses at <span
+        class="math inline">\gamma\simeq40.55</span>, and even <span
+        class="math inline">0.1202</span> crosses at about <span
+        class="math inline">289.5</span> on this branch. Use the
+        computed endpoint consistently in lines 238 and 242. For the
+        dilute implicit formula specify the smaller root in <span
+        class="math inline">K</span>, as the code does.</p>
+        <p><strong>Additional check of the strong-coupling
+        trend.</strong> On a smooth stationary branch let <span
+        class="math inline">\zeta_d,\zeta_c</span> denote the two
+        initial <span class="math inline">\beta</span> values. Rescale
+        both fields by <span class="math inline">\sqrt\gamma</span> in
+        the actions multiplied by <span
+        class="math inline">\gamma</span>. The bulk terms lose their
+        explicit coupling, and the common normalization cancels.
+        Differentiating the remaining boundary logarithms on shell
+        yields <span class="math display">
+        \frac{d}{d\gamma}(\gamma
+        f)=4\log\frac{|\zeta_d|^2}{|\zeta_c|^2}.
+        </span> This gives <span class="math inline">0.36744</span> at
+        the main transition and <span
+        class="math inline">1.4152\times10^{-5}</span> at <span
+        class="math inline">300</span>, consistent with differentiating
+        the tabulated rates. I also continued the same collocation
+        solutions in ten logarithmic steps per interval from <span
+        class="math inline">300</span> to <span
+        class="math inline">1000</span>, <span
+        class="math inline">3000</span>, then <span
+        class="math inline">10000</span>. I found <span
+        class="math inline">\gamma f\simeq0.12489,0.12815,0.13094</span>
+        respectively. This extends the evidence for slow growth on that
+        branch. It cannot establish unbounded growth or dominance
+        there.</p>
+        <h3 id="the-price-and-the-gravity-analogy">The price and the
+        gravity analogy</h3>
+        <p>The distinction between “few” and “dilute” matters. Write
+        <span class="math inline">\Delta I=A/G</span> with <span
+        class="math inline">A</span> fixed. For <span
+        class="math inline">K=O(1)</span> the required <span
+        class="math inline">e^{-\Delta I/K}</span> is nonperturbatively
+        small. For <span class="math inline">K=\Delta I/\log(1/G)</span>
+        one still has <span class="math inline">K/\Delta I\to0</span>,
+        but the same bound equals <span class="math inline">G</span>.
+        More generally it is smaller than every power of <span
+        class="math inline">G</span> if <span class="math inline">\Delta
+        I/K\gg\log(1/G)</span>. This resolves the tension between line
+        250 and the power-law case on line 243. For <span
+        class="math inline">g\sim e^{-c/G}</span> the leading
+        fixed-integer test is <span class="math inline">2cK&gt;A</span>,
+        with subleading factors needed in case of equality.</p>
+        <p>The quantity <span
+        class="math inline">p=(\gamma/\gamma_0)^2</span> parametrizes
+        the leading dilute rate. At the benchmark crossing it would
+        exceed seven. It cannot serve as a general probability in the
+        dense system. Even in the dilute regime the factorials show
+        correlations between groups. Euclidean filtering followed by
+        vacuum projection supplies no real-time lifetime without a
+        separate dynamical model.</p>
+        <p>The heavy-particle exponential follows from the oscillator
+        formula if <span class="math inline">s</span> is fixed and the
+        large-<span class="math inline">K</span> prefactor is
+        appropriate. The original <a
+        href="https://arxiv.org/pdf/2307.14416#page=7" target="_blank"
+        rel="noopener">AS² construction, pp. 6–7 and Eqs.
+        (2.11)–(2.17)</a> builds a collectively heavy shell from <span
+        class="math inline">O(N^2)</span> relatively light insertions
+        spread over the sphere. A small number of very heavy
+        constituents at fixed total mass would need its own
+        justification for spherical symmetry, stress fluctuations and
+        the action cost. The large-mass limit there varies the shell
+        mass. Increasing constituent mass at fixed shell mass is a
+        different limit.</p>
+        <h2 id="outlook-lines-259265">Outlook (lines 259–265)</h2>
+        <p>I would describe the achievement as a semiclassical solution
+        with strong finite-<span class="math inline">K</span> support
+        near the tested crossings. For the proposed generalization, the
+        existing engine offers a direct benchmark. With <span
+        class="math inline">P_n=W_n/A_2</span> the connected candidate
+        wins precisely when <span class="math display">
+        \sum_{n\ {\rm even}} P_n\,e^{-K\delta(n/4K)}&gt;P_0.
+        </span> Specify the treatment of <span
+        class="math inline">n=0</span> and of <span
+        class="math inline">n&gt;4K</span>, which the quartic
+        interaction allows. The new weighting can move the dominant
+        occupation, so evaluating the cost at the old <span
+        class="math inline">\rho_*</span> alone will generally miss the
+        shift. Even near <span class="math inline">\rho=1</span>, a
+        small change in the cost per group can produce a large change in
+        the weight when multiplied by <span
+        class="math inline">K</span>.</p>
+        <h2 id="verification-record-and-limits">Verification record and
+        limits</h2>
+        <p>I reviewed both readmes, the Python scripts including the
+        figure definitions, the saved tables, the earlier entry and
+        relevant portions of its reports and calculations. All runs used
+        temporary copies. I left the entries and calculations
+        unchanged.</p>
+        <ul>
+        <li><strong>Calculation-1.</strong> I reran
+        <code>analyze.py</code>, <code>check_other_s.py</code> and
+        <code>large_delta_check.py</code>. Their generated CSVs matched
+        the saved files. I also built the full ladder matrix with four
+        extra levels before taking the fourth power, projected to the
+        even sector and diagonalized independently with 60-decimal-digit
+        arithmetic. For <span
+        class="math inline">(K,\gamma,s,n_{\max})=(3,.035,1,60),(10,.035,1,96),(6,.1,.5,90),(8,.0011,2,86)</span>,
+        the signs agreed, both stripped logarithms agreed within <span
+        class="math inline">5\times10^{-14}</span>, and midpoint
+        fractions within <span class="math inline">10^{-15}</span>. Six
+        comparisons with the June <span class="math inline">K=15</span>
+        diagnostic agreed within <span
+        class="math inline">1.5\times10^{-12}</span> after applying its
+        normalization and cost.</li>
+        <li><strong>Convergence.</strong> At seven points with <span
+        class="math inline">K=10</span> through <span
+        class="math inline">60</span>, including <span
+        class="math inline">(60,1.5,0.5)</span> and <span
+        class="math inline">(60,0.3,1)</span> in <span
+        class="math inline">(K,\gamma,s)</span> order, increasing the
+        padding from 80 to 140 and precision by 200 bits together
+        changed either logarithm by at most <span
+        class="math inline">3\times10^{-13}</span>. I used the supplied
+        scans for the large-<span class="math inline">K</span> fits
+        through 200. I did not regenerate the expensive scans or
+        independently certify the cutoff at <span
+        class="math inline">K=140,200</span>.</li>
+        <li><strong>Calculation-2.</strong> I reran
+        <code>make_tables.py</code> and <code>large_delta.py</code>. The
+        generated CSVs matched the originals. Over 36 logarithmically
+        spaced couplings from <span class="math inline">0.001</span> to
+        <span class="math inline">0.3</span> at <span
+        class="math inline">s=1</span>, shooting and collocation agreed
+        within <span class="math inline">5\times10^{-13}</span> in <span
+        class="math inline">a_1,a_2,\theta,\rho</span>. Direct shooting
+        at the root gave <span
+        class="math inline">a_1=-6.52674167</span> and <span
+        class="math inline">a_2=-5.52674167</span>. I did not enumerate
+        all complex saddles, prove the contour deformation, compute
+        fluctuation determinants or solve a gravitational boundary-value
+        problem.</li>
+        </ul>
+      </div>
+      <div class="post-footer">
+        <a href="javascript:history.back()" class="btn btn-outline">← Back</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-name">Brian Swingle</p>
+      <div class="footer-links">
+        <a href="/index.html">Home</a>
+        <a href="/journal.html">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  </script>
+
+</body>
+</html>
